@@ -19,7 +19,7 @@ We discuss it here: [reddit thread - link TBD]
 
 LOCAL AI / SPECULATIVE DECODING SERIES:
 
-- **NEW:** DeepSeek V4 Flash 284B on a single RTX 6000 PRO with DSpark [link TBD]
+- **NEW:** DeepSeek V4 Flash 284B on a single RTX 6000 PRO with DSpark https://youtu.be/EDls1Popv1o
 - Up to 8x Faster AI N-gram Explained, Deployed & Benchmarked on Qwen 3.6 27B llama.cpp! https://youtu.be/zNUoHONUHGk
 - Up to 6x Faster AI? DFlash Explained, Deployed & Benchmarked on Qwen 3.6 27B. llama.cpp! https://www.youtube.com/watch?v=TUdihA_dJjo
 
