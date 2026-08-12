@@ -18,3 +18,8 @@ __pycache__/
 .DS_Store
 .idea/
 .vscode/
+
+# post drafts - kept next to the work, never committed
+reddit_draft.md
+reddit_draft*.md
+drafts/
