@@ -1,6 +1,6 @@
 # Benchmark harnesses
 
-Every number in the top level README came from one of these. They all talk to a
+Every number in `FINDINGS.md` came from one of these. They all talk to a
 running server on `localhost:8000`, so start the stack first:
 
 ```bash
