@@ -1,0 +1,459 @@
+<title>Fitting a 284B model on one GPU</title>
+<style>
+  :root{
+    --ground:#F6F5F2; --panel:#FFFFFF; --line:#DFDCD5;
+    --text:#14181F; --muted:#6B7079; --faint:#9BA0A8;
+    --vram:#C8791A; --vram-soft:#F0DCBE;
+    --ram:#3E7590; --ram-soft:#D3E2EA;
+    --bad:#B8442A; --track:#E9E6DF;
+    --mono:ui-monospace,"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --ground:#0C1017; --panel:#141922; --line:#242C38;
+      --text:#E6E8EC; --muted:#949AA6; --faint:#6A7180;
+      --vram:#E39A2C; --vram-soft:#3A2E1A;
+      --ram:#5FA3C0; --ram-soft:#1B2A33;
+      --bad:#E0664A; --track:#1B2029;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#0C1017; --panel:#141922; --line:#242C38;
+    --text:#E6E8EC; --muted:#949AA6; --faint:#6A7180;
+    --vram:#E39A2C; --vram-soft:#3A2E1A;
+    --ram:#5FA3C0; --ram-soft:#1B2A33;
+    --bad:#E0664A; --track:#1B2029;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    background:var(--ground); color:var(--text);
+    font-family:var(--sans); font-size:16px; line-height:1.6;
+    margin:0; padding:clamp(24px,5vw,64px) clamp(18px,5vw,40px) 96px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px; margin:0 auto; display:flex; flex-direction:column; gap:52px}
+
+  header{display:flex; flex-direction:column; gap:14px}
+  .kicker{
+    font-family:var(--mono); font-size:11px; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--vram);
+  }
+  h1{
+    font-family:var(--mono); font-size:clamp(26px,4.4vw,38px); line-height:1.16;
+    font-weight:600; margin:0; letter-spacing:-.02em; text-wrap:balance;
+  }
+  .standfirst{font-size:17px; color:var(--muted); margin:0; max-width:60ch}
+
+  .step{display:flex; flex-direction:column; gap:16px}
+  .step-head{display:flex; align-items:baseline; gap:14px; border-top:1px solid var(--line); padding-top:14px}
+  .num{
+    font-family:var(--mono); font-size:12px; font-weight:600; color:var(--vram);
+    letter-spacing:.1em; flex:none;
+  }
+  h2{
+    font-family:var(--mono); font-size:19px; font-weight:600; margin:0;
+    letter-spacing:-.01em; text-wrap:balance;
+  }
+  p{margin:0; max-width:66ch}
+  .step p + p{margin-top:10px}
+  strong{font-weight:640}
+  .hl{color:var(--vram); font-weight:640}
+
+  /* memory track */
+  .mem{display:flex; flex-direction:column; gap:9px; margin:4px 0 2px}
+  .mem-row{display:flex; flex-direction:column; gap:5px}
+  .mem-label{
+    font-family:var(--mono); font-size:11px; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--faint);
+    display:flex; justify-content:space-between; gap:12px;
+  }
+  .track{
+    display:flex; height:26px; background:var(--track);
+    border-radius:3px; overflow:hidden; border:1px solid var(--line);
+  }
+  .seg{
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono); font-size:10.5px; font-weight:600;
+    color:#12161C; white-space:nowrap; overflow:hidden;
+  }
+  .seg-model{background:var(--vram)}
+  .seg-draft{background:var(--ram)}
+  .seg-draft-core{background:var(--ram); opacity:.55}
+  .seg-free{background:transparent; color:var(--faint); font-weight:500}
+
+  .cfg{display:flex; flex-direction:column; gap:22px; padding:20px; background:var(--panel);
+       border:1px solid var(--line); border-radius:6px}
+  .cfg-name{font-family:var(--mono); font-size:13px; font-weight:600; display:flex;
+            justify-content:space-between; align-items:baseline; gap:12px}
+  .cfg-speed{font-family:var(--mono); font-size:15px; font-weight:700; font-variant-numeric:tabular-nums}
+  .win{color:var(--vram)}
+
+  table{width:100%; border-collapse:collapse; font-size:14px}
+  .tw{overflow-x:auto; border:1px solid var(--line); border-radius:6px; background:var(--panel)}
+  th,td{padding:9px 13px; text-align:left; border-bottom:1px solid var(--line)}
+  tbody tr:last-child td{border-bottom:none}
+  th{
+    font-family:var(--mono); font-size:11px; letter-spacing:.07em; text-transform:uppercase;
+    color:var(--faint); font-weight:600; white-space:nowrap;
+  }
+  td.n{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+  tr.pick td{background:var(--vram-soft)}
+  tr.pick td:first-child{font-weight:640}
+
+  pre{
+    margin:0; padding:14px 16px; background:var(--panel); border:1px solid var(--line);
+    border-radius:6px; overflow-x:auto; font-family:var(--mono); font-size:12.5px;
+    line-height:1.55; color:var(--text);
+  }
+  .quote{
+    border-left:2px solid var(--ram); padding:2px 0 2px 15px; color:var(--muted);
+    font-size:14.5px; max-width:62ch;
+  }
+  .quote code{font-family:var(--mono); font-size:13px; color:var(--text)}
+
+  .note{
+    font-size:14px; color:var(--muted); border-left:2px solid var(--line);
+    padding:2px 0 2px 15px; max-width:64ch;
+  }
+  .key{display:flex; gap:18px; flex-wrap:wrap; font-family:var(--mono); font-size:11px;
+       letter-spacing:.06em; text-transform:uppercase; color:var(--faint)}
+  .key span{display:flex; align-items:center; gap:6px}
+  .sw{width:11px; height:11px; border-radius:2px; flex:none}
+
+  footer{border-top:1px solid var(--line); padding-top:18px; color:var(--faint); font-size:13.5px}
+  footer a{color:var(--ram)}
+
+  .fig{margin:0; display:flex; flex-direction:column; gap:14px}
+  .fig svg{
+    max-width:100%; height:auto; display:block;
+    color:var(--text); font-family:var(--mono);
+  }
+  .fig figcaption{
+    font-size:13.5px; color:var(--muted); max-width:66ch;
+    border-left:2px solid var(--line); padding-left:15px;
+  }
+  /* the sweep rows are wide; let them scroll rather than squashing the labels */
+  .fig-scroll{overflow-x:auto}
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="kicker">DeepSeek-V4-Flash-0731 · one RTX PRO 6000 · measured 2026-08-07/12</div>
+  <h1>A 284B model, 96GB of VRAM, and where to put the drafter</h1>
+  <p class="standfirst">Seven decisions, in the order they were actually made. Two of them turned out
+  the opposite way to the official guidance, and the biggest context win came from a setting that
+  looks like it should only affect memory.</p>
+</header>
+
+<figure class="fig">
+  <div class="fig-scroll">
+  <svg viewBox="0 0 780 400" role="img" width="780"
+       aria-label="Six settings were swept: model file, expert layers in RAM, drafter location, guesses ahead, KV precision, and context size. Each row shows the values tested and which one won.">
+    <defs>
+      <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L8,4 L0,8 z" fill="currentColor"/>
+      </marker>
+    </defs>
+
+    <text x="0" y="16" font-size="11" fill="currentColor" opacity=".55" letter-spacing="1.2">SETTING</text>
+    <text x="180" y="16" font-size="11" fill="currentColor" opacity=".55" letter-spacing="1.2">VALUES TESTED</text>
+    <text x="648" y="16" font-size="11" fill="currentColor" opacity=".55" letter-spacing="1.2">RESULT</text>
+    <line x1="0" y1="26" x2="780" y2="26" stroke="currentColor" opacity=".25"/>
+
+    <!-- row 1: model file -->
+    <text x="168" y="62" font-size="12.5" fill="currentColor" text-anchor="end">model file</text>
+    <line x1="184" y1="58" x2="600" y2="58" stroke="currentColor" opacity=".3" marker-end="url(#tip)"/>
+    <circle cx="184" cy="58" r="5" fill="currentColor" opacity=".75"/>
+    <circle cx="392" cy="58" r="7" fill="var(--vram)"/>
+    <text x="184" y="78" font-size="10" fill="currentColor" text-anchor="middle" opacity=".8">IQ4_XS</text>
+    <text x="392" y="78" font-size="10" fill="var(--vram)" text-anchor="middle" font-weight="700">Q4_K_XL</text>
+    <text x="470" y="62" font-size="10" fill="currentColor" opacity=".45">the other 13 sizes were never downloaded</text>
+    <text x="648" y="62" font-size="11.5" fill="currentColor">93% of original</text>
+
+    <!-- row 2: expert layers in RAM -->
+    <text x="168" y="122" font-size="12.5" fill="currentColor" text-anchor="end">expert layers in RAM</text>
+    <line x1="184" y1="118" x2="600" y2="118" stroke="currentColor" opacity=".3" marker-end="url(#tip)"/>
+    <circle cx="184" cy="118" r="5" fill="currentColor" opacity=".75"/>
+    <circle cx="288" cy="118" r="5" fill="currentColor" opacity=".75"/>
+    <circle cx="392" cy="118" r="7" fill="var(--vram)"/>
+    <circle cx="496" cy="118" r="5" fill="currentColor" opacity=".75"/>
+    <circle cx="580" cy="118" r="5" fill="currentColor" opacity=".75"/>
+    <text x="184" y="138" font-size="10" fill="currentColor" text-anchor="middle" opacity=".8">14</text>
+    <text x="288" y="138" font-size="10" fill="currentColor" text-anchor="middle" opacity=".8">16</text>
+    <text x="392" y="138" font-size="10" fill="var(--vram)" text-anchor="middle" font-weight="700">19</text>
+    <text x="496" y="138" font-size="10" fill="currentColor" text-anchor="middle" opacity=".8">20</text>
+    <text x="580" y="138" font-size="10" fill="currentColor" text-anchor="middle" opacity=".8">22</text>
+    <text x="648" y="122" font-size="11.5" fill="currentColor">lower = faster</text>
+
+    <!-- row 3: drafter location -->
+    <text x="168" y="182" font-size="12.5" fill="currentColor" text-anchor="end">drafter location</text>
+    <line x1="184" y1="178" x2="600" y2="178" stroke="currentColor" opacity=".3" marker-end="url(#tip)"/>
+    <circle cx="184" cy="178" r="5" fill="currentColor" opacity=".75"/>
+    <circle cx="392" cy="178" r="5" fill="currentColor" opacity=".75"/>
+    <circle cx="580" cy="178" r="7" fill="var(--vram)"/>
+    <text x="184" y="198" font-size="10" fill="currentColor" text-anchor="middle" opacity=".8">none</text>
+    <text x="392" y="198" font-size="10" fill="currentColor" text-anchor="middle" opacity=".8">in VRAM</text>
+    <text x="580" y="198" font-size="10" fill="var(--vram)" text-anchor="middle" font-weight="700">in RAM</text>
+    <text x="648" y="182" font-size="11.5" fill="var(--vram)" font-weight="640">+17%</text>
+
+    <!-- row 4: guesses ahead -->
+    <text x="168" y="242" font-size="12.5" fill="currentColor" text-anchor="end">guesses ahead</text>
+    <line x1="184" y1="238" x2="600" y2="238" stroke="currentColor" opacity=".3" marker-end="url(#tip)"/>
+    <circle cx="184" cy="238" r="5" fill="currentColor" opacity=".75"/>
+    <circle cx="323" cy="238" r="7" fill="var(--vram)"/>
+    <circle cx="461" cy="238" r="5" fill="currentColor" opacity=".75"/>
+    <circle cx="580" cy="238" r="5" fill="currentColor" opacity=".75"/>
+    <text x="184" y="258" font-size="10" fill="currentColor" text-anchor="middle" opacity=".8">2</text>
+    <text x="323" y="258" font-size="10" fill="var(--vram)" text-anchor="middle" font-weight="700">3</text>
+    <text x="461" y="258" font-size="10" fill="currentColor" text-anchor="middle" opacity=".8">4</text>
+    <text x="580" y="258" font-size="10" fill="currentColor" text-anchor="middle" opacity=".8">5</text>
+    <text x="648" y="242" font-size="11.5" fill="currentColor">+2%</text>
+
+    <!-- row 5: KV precision -->
+    <text x="168" y="302" font-size="12.5" fill="currentColor" text-anchor="end">KV cache precision</text>
+    <line x1="184" y1="298" x2="600" y2="298" stroke="currentColor" opacity=".3" marker-end="url(#tip)"/>
+    <circle cx="184" cy="298" r="5" fill="currentColor" opacity=".75"/>
+    <circle cx="580" cy="298" r="7" fill="var(--vram)"/>
+    <text x="184" y="318" font-size="10" fill="currentColor" text-anchor="middle" opacity=".8">f16</text>
+    <text x="580" y="318" font-size="10" fill="var(--vram)" text-anchor="middle" font-weight="700">q8_0</text>
+    <text x="648" y="302" font-size="11.5" fill="var(--vram)" font-weight="640">3× context</text>
+
+    <!-- row 6: context -->
+    <text x="168" y="362" font-size="12.5" fill="currentColor" text-anchor="end">context window</text>
+    <line x1="184" y1="358" x2="600" y2="358" stroke="currentColor" opacity=".3" marker-end="url(#tip)"/>
+    <circle cx="184" cy="358" r="5" fill="currentColor" opacity=".75"/>
+    <circle cx="288" cy="358" r="5" fill="currentColor" opacity=".75"/>
+    <circle cx="392" cy="358" r="7" fill="var(--vram)"/>
+    <circle cx="496" cy="358" r="5" fill="currentColor" opacity=".75"/>
+    <circle cx="580" cy="358" r="5" fill="currentColor" opacity=".75"/>
+    <text x="184" y="378" font-size="10" fill="currentColor" text-anchor="middle" opacity=".8">256K</text>
+    <text x="288" y="378" font-size="10" fill="currentColor" text-anchor="middle" opacity=".8">384K</text>
+    <text x="392" y="378" font-size="10" fill="var(--vram)" text-anchor="middle" font-weight="700">512K</text>
+    <text x="496" y="378" font-size="10" fill="currentColor" text-anchor="middle" opacity=".8">768K</text>
+    <text x="580" y="378" font-size="10" fill="currentColor" text-anchor="middle" opacity=".8">1M</text>
+    <text x="648" y="362" font-size="11.5" fill="currentColor">free up to 768K</text>
+  </svg>
+  </div>
+  <figcaption>
+    Six settings, swept one at a time. Every dot is a configuration that was actually loaded and
+    benchmarked on this machine; <span style="color:var(--vram);font-weight:640">amber</span> is the
+    value that won and now ships. Only two of Unsloth's fifteen model files were downloaded at all —
+    the rest were ruled out on file size before anything was fetched, so they are not on the chart.
+    The two big wins came from the drafter's location and the KV cache precision, neither of which is
+    where you would look first.
+  </figcaption>
+</figure>
+
+<section class="step">
+  <div class="step-head"><span class="num">01</span><h2>What I have, and what does not fit</h2></div>
+  <div class="tw">
+    <table>
+      <tbody>
+        <tr><td>GPU</td><td class="n">RTX PRO 6000 Blackwell &middot; 96GB VRAM</td></tr>
+        <tr><td>CPU</td><td class="n">AMD Ryzen 9 9950X &middot; 16c/32t &middot; 5.76GHz &middot; 64MB L3</td></tr>
+        <tr><td>RAM</td><td class="n">96GB DDR5, dual channel</td></tr>
+        <tr><td>The model</td><td class="n">284B parameters &middot; 166.9GB as published</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>DeepSeek publishes this model as <strong>166.9GB</strong> of weights. It does not fit on the
+  96GB card, and it barely fits in the machine at all.</p>
+  <div class="mem">
+    <div class="mem-row">
+      <div class="mem-label"><span>The full model</span><span>166.9 GB</span></div>
+      <div class="track" style="border-color:var(--bad)">
+        <div class="seg seg-model" style="width:100%;background:var(--bad);color:#fff">does not fit in 96GB</div>
+      </div>
+    </div>
+  </div>
+  <p class="note">So the real question was never "which model". It was: how much of it can I keep on
+  the fast side, and what do I give up to get there?</p>
+</section>
+
+<section class="step">
+  <div class="step-head"><span class="num">02</span><h2>Pick a size — then deliberately go bigger</h2></div>
+  <p>Unsloth publishes this model as GGUF files in <strong>15 different sizes</strong>. I worked out
+  from the file sizes which ones could physically run, expecting to need a small one.</p>
+  <p>The surprise: DeepSeek's own release already uses <strong>4-bit experts</strong>, so its 166.9GB
+  is only ~4.4 bits per weight. There is almost no quality headroom to buy. When
+  <span class="hl">IQ4_XS fit with room to spare</span>, I moved <em>up</em> to the more expensive
+  Q4_K_XL rather than settling.</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Unsloth GGUF</th><th>Size</th><th>Bits/weight</th><th>Share of DeepSeek's release</th></tr></thead>
+      <tbody>
+        <tr><td>UD-Q8_K_XL</td><td class="n">150.8 GiB</td><td class="n">4.26</td><td class="n">97%</td></tr>
+        <tr class="pick"><td>UD-Q4_K_XL</td><td class="n">144.4 GiB</td><td class="n">4.08</td><td class="n">93% ← used</td></tr>
+        <tr><td>UD-IQ4_XS</td><td class="n">127.3 GiB</td><td class="n">3.59</td><td class="n">82%</td></tr>
+        <tr><td>UD-IQ3_XXS</td><td class="n">97.1 GiB</td><td class="n">2.74</td><td class="n">62%</td></tr>
+        <tr><td>UD-IQ1_S</td><td class="n">76.9 GiB</td><td class="n">2.17</td><td class="n">49%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Running 93% of the size of what DeepSeek shipped is not a gutted model. That matters
+  for the quality result later.</p>
+</section>
+
+<section class="step">
+  <div class="step-head"><span class="num">03</span><h2>Decide what lives on the GPU</h2></div>
+  <p>The model has <strong>40 expert layers</strong>. One flag, <code>--n-cpu-moe</code>, decides how
+  many stay in system RAM instead of VRAM. I settled on <strong>19 in RAM</strong> (about 64GB) and
+  <strong>21 on the GPU</strong>.</p>
+  <p>Everything in RAM has to be streamed to the GPU for <em>every token</em>. The evidence that this
+  is the whole ballgame: while generating, the <span class="hl">GPU runs at low utilisation</span> —
+  spot checks during decode showed it well under half loaded. The card is largely waiting on memory.
+  This is a plumbing problem, not a compute problem.</p>
+  <p class="note">A rough sense of scale, worked out on paper rather than measured: each token reads
+  around 1.7GB out of system RAM, which at 32 tokens/sec implies something like 50–60 GB/s — the
+  ballpark of dual-channel DDR5. No memory benchmark was run, so treat it as a sanity check. It does
+  match the pattern in everything below: changes that moved fewer bytes won, changes that added
+  compute cost almost nothing.</p>
+</section>
+
+<section class="step">
+  <div class="step-head"><span class="num">04</span><h2>The experiment: where does the drafter go?</h2></div>
+  <p>DSpark is DeepSeek's speculative decoder — a small model that guesses the next couple of tokens
+  so the big model can verify several at once instead of producing them one by one. It is a separate
+  <strong>10.15GB</strong> file, and 10.15GB of VRAM is worth about <strong>3 expert layers</strong>.</p>
+  <p>So the same ~90GB can be spent three different ways. Each was measured with the same budget,
+  a fresh server, and a cooled-down GPU:</p>
+
+  <div class="cfg">
+    <div class="mem">
+      <div class="cfg-name"><span>No drafter — 21 layers on GPU</span><span class="cfg-speed">26.52 tok/s</span></div>
+      <div class="mem-row">
+        <div class="mem-label"><span>VRAM</span><span>87.9 GiB used</span></div>
+        <div class="track">
+          <div class="seg seg-model" style="width:92%">model</div>
+          <div class="seg seg-free" style="width:8%">free</div>
+        </div>
+      </div>
+    </div>
+    <div class="mem">
+      <div class="cfg-name"><span>Drafter in VRAM — only 18 layers on GPU</span><span class="cfg-speed">29.86 tok/s</span></div>
+      <div class="mem-row">
+        <div class="mem-label"><span>VRAM</span><span>89.7 GiB used</span></div>
+        <div class="track">
+          <div class="seg seg-model" style="width:83%">model</div>
+          <div class="seg seg-draft" style="width:11%">drafter</div>
+          <div class="seg seg-free" style="width:6%">free</div>
+        </div>
+      </div>
+    </div>
+    <div class="mem">
+      <div class="cfg-name"><span class="win">Drafter's experts pushed to RAM — 21 layers back on GPU</span><span class="cfg-speed win">31.16 tok/s</span></div>
+      <div class="mem-row">
+        <div class="mem-label"><span>VRAM</span><span>90.2 GiB used</span></div>
+        <div class="track">
+          <div class="seg seg-model" style="width:92.5%">model</div>
+          <div class="seg seg-draft-core" style="width:1.5%"></div>
+          <div class="seg seg-free" style="width:6%">free</div>
+        </div>
+      </div>
+    </div>
+    <div class="key">
+      <span><i class="sw" style="background:var(--vram)"></i>main model</span>
+      <span><i class="sw" style="background:var(--ram)"></i>drafter</span>
+      <span><i class="sw" style="background:var(--track);border:1px solid var(--line)"></i>free</span>
+    </div>
+  </div>
+
+  <p><strong>The drafter is worth it — and it runs fastest when you push it off the GPU.</strong>
+  That sounds backwards until you count reads. The main model's RAM-resident layers are read for
+  <em>every token</em>. The drafter's experts are read for <em>2 guessed tokens per step</em>.
+  Moving 10GB of rarely-read data out buys back 3 layers of constantly-read data.</p>
+  <p class="note">Unsloth's own documentation warns DSpark "can end up slower than no speculative
+  decoding" when most of the model is offloaded to CPU. On this machine it won by 15–17%.</p>
+</section>
+
+<section class="step">
+  <div class="step-head"><span class="num">05</span><h2>The benchmark, and why it stops at turn 9</h2></div>
+  <p>Not a synthetic prompt loop. It is one continuous conversation where the model builds a real
+  application and then extends it, each turn carrying all the previous code:</p>
+  <div class="quote">Turn 1 — <code>Build a Gradio chat app in a single Python file using gr.Blocks
+  with gr.Chatbot that connects to a llama.cpp server… stream tokens to the UI, keep multi-turn
+  history…</code></div>
+  <p>Then: add history, a settings panel, startup probes, a timings display, speed stats,
+  stop/regenerate/edit, a token counter, a terminal theme. Nine turns, each one editing code the
+  model wrote itself. That repetition is exactly what a drafter is supposed to exploit.</p>
+  <p><strong>Turn 10 is where I cut it</strong>, and it is worth saying why out loud:</p>
+  <div class="quote">Turn 10 — <code>Show me the complete, final app.py with everything we have built
+  so far in a single code block. No explanations, just the full file.</code></div>
+  <p>The model reproduces its own previous output almost verbatim, and the drafter scored
+  <span class="hl">99%</span> on that turn. Including it would inflate any speculation method and
+  make the results look better than honest work does. So the measured run stops at nine.</p>
+</section>
+
+<section class="step">
+  <div class="step-head"><span class="num">06</span><h2>Compressing the context cache buys 3× the context</h2></div>
+  <p>As the context window grows, so does the KV cache — the model's running memory of everything
+  it has read. That cache competes for the same VRAM as the expert layers, so a bigger context
+  means fewer layers on the GPU and slower generation. Storing the cache at 8-bit instead of
+  16-bit halves it.</p>
+  <p>The obvious worry is that a compressed memory makes the model forget things. So the first
+  job was to test that, not the speed.</p>
+
+  <p><strong>The test: hide one fact in a very large document.</strong> A ~240,000-token log is
+  generated — about 600 pages of plausible-looking noise — and a single unique sentence is planted
+  inside it: <em>"The access code for the Zurich vault is PLUM-7741-QX."</em> The model is handed
+  the whole thing and asked only for the code. It is run three times with the fact at 10%, 50% and
+  90% of the way through, because a model that skims can pass at the edges and fail in the middle.</p>
+  <p>Two details make the result trustworthy: the cache is explicitly disabled so every run is a
+  genuine cold read of the full document, and a short 8,000-token version runs first as a control —
+  if that fails, the test itself is broken and the long results mean nothing.</p>
+  <p><span class="hl">Result: 4 out of 4, identical to full precision</span>, costing 1–2% of
+  reading speed. The compressed cache does not lose the needle. So the freed space is real, and it
+  goes straight into context:</p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Context</th><th>Layers in RAM</th><th>VRAM</th><th>Speed</th></tr></thead>
+      <tbody>
+        <tr><td>256K</td><td class="n">19</td><td class="n">89.5 GiB</td><td class="n">32.36 tok/s</td></tr>
+        <tr class="pick"><td>512K</td><td class="n">19</td><td class="n">91.6 GiB</td><td class="n">32.24 tok/s ← shipped</td></tr>
+        <tr><td>768K</td><td class="n">19</td><td class="n">94.2 GiB</td><td class="n">32.12 tok/s</td></tr>
+        <tr><td>1M</td><td class="n">20</td><td class="n">93.3 GiB</td><td class="n">29.22 tok/s</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>3× the context, no measurable cost to speed</strong> — because nothing had to move
+  off the GPU. Only the last step to 1M gives up a layer. And 1M does work: a fact hidden in a
+  <span class="hl">900,000-token document</span> was retrieved correctly, though reading it takes
+  about an hour.</p>
+  <p class="note">What blocks 1M is not the model — it is the drafter. It sizes its own cache to
+  the full context despite only looking back a few tokens, and there is no flag to shrink it.</p>
+</section>
+
+<section class="step">
+  <div class="step-head"><span class="num">07</span><h2>Where it landed</h2></div>
+  <div class="tw">
+    <table>
+      <tbody>
+        <tr><td>Generation speed</td><td class="n"><strong>31.16 tok/s</strong> (+15–17% over no drafter)</td></tr>
+        <tr><td>Coding accuracy</td><td class="n">93.3% — 28/30 LiveCodeBench problems</td></tr>
+        <tr><td>Context</td><td class="n">512K shipped, 768K tested, 1M reachable</td></tr>
+        <tr><td>Long context</td><td class="n">4/4 at 239,457 tokens; found a fact at 900,000</td></tr>
+        <tr><td>Footprint</td><td class="n">90.2 GiB VRAM · 77 GB RAM</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <pre>--n-cpu-moe 19          # 19 of 40 expert layers in system RAM
+--spec-type draft-dspark
+--spec-draft-n-max 3    # guess 3 tokens ahead (measured peak)
+--n-cpu-moe-draft 99    # the finding: drafter's experts in RAM
+--cache-type-k q8_0     # halves the KV cache -> 2x the context, free
+--cache-type-v q8_0
+-c 524288               # 512K context</pre>
+  <p class="note">Both failed coding problems ran out of output budget while reasoning and never wrote
+  any code — neither was a wrong answer. And those 30 problems are the oldest and easiest in the set,
+  so 93.3% is evidence the compression did not break the model, not a general capability score.</p>
+</section>
+
+<footer>
+  Every figure traced to raw data in the repo. Full write-up with methodology, caveats and the four
+  predictions that turned out wrong: <a href="#">results_dspark.md</a>.
+</footer>
+
+</div>

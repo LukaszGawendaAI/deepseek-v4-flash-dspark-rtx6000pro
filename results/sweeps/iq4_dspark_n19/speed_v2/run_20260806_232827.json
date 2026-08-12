@@ -1,0 +1,167 @@
+{
+  "server": {
+    "base_url": "http://127.0.0.1:8000",
+    "alias": "deepseek-v4-flash",
+    "n_ctx": 32768,
+    "build": "b10290-c8e03ce81"
+  },
+  "settings": {
+    "tag": "iq4_dspark_n19",
+    "lengths": [
+      1024,
+      8192
+    ],
+    "n_predict": 256,
+    "num_prompts": 4,
+    "source": "lcb",
+    "timestamp": "20260806_232827"
+  },
+  "rows": [
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2794.999,
+      "prompt_per_second": 366.3686462857411,
+      "predicted_n": 256,
+      "predicted_ms": 6731.607,
+      "predicted_per_second": 38.029552230247546,
+      "draft_n": 200,
+      "draft_n_accepted": 188,
+      "wall_s": 9.538,
+      "text_head": " Ensure the program reads from stdin and writes to stdout.\n```python\nimport sys\n\ndef solve():\n    data = sys.stdin.buffer.read().split()\n    it = iter(data)\n    t = int(next(it))\n    out_lines = []\n  ",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 1
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2628.983,
+      "prompt_per_second": 389.5042303430642,
+      "predicted_n": 223,
+      "predicted_ms": 6835.635,
+      "predicted_per_second": 32.62315790705618,
+      "draft_n": 204,
+      "draft_n_accepted": 154,
+      "wall_s": 9.476,
+      "text_head": " Use the provided starter code and format. Make sure your code passes all tests. Think step by step and reason carefully.\n\n### Solution: (use the provided format with backticks)\n```python\nfrom typing ",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 2
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2579.201,
+      "prompt_per_second": 397.0221785739072,
+      "predicted_n": 244,
+      "predicted_ms": 7432.577,
+      "predicted_per_second": 32.82845236584834,
+      "draft_n": 225,
+      "draft_n_accepted": 169,
+      "wall_s": 10.023,
+      "text_head": " Use the provided starter code and format. Ensure the code is syntactically correct and includes all necessary imports. The solution should be efficient and handle edge cases.\n\n### Answer: (use the pr",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 3
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2580.589,
+      "prompt_per_second": 396.80863554793115,
+      "predicted_n": 220,
+      "predicted_ms": 7001.715,
+      "predicted_per_second": 31.420873314609345,
+      "draft_n": 210,
+      "draft_n_accepted": 149,
+      "wall_s": 9.593,
+      "text_head": " Do not add extra text outside the code block. The code must be within a single markdown code block with language python. Ensure the code is correct and efficient.\n\n### Answer: (use the provided forma",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 4
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 12135.855,
+      "prompt_per_second": 675.0245450361759,
+      "predicted_n": 256,
+      "predicted_ms": 7665.073,
+      "predicted_per_second": 33.39824682687301,
+      "draft_n": 225,
+      "draft_n_accepted": 179,
+      "wall_s": 19.827,
+      "text_head": " Ensure the code is syntactically correct and uses the provided starter code. Use the final code in your answer.\n\n### Answer: (use the provided format with backticks)\n\n```python\nfrom typing import Lis",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 1
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 12247.161,
+      "prompt_per_second": 668.8897124811211,
+      "predicted_n": 256,
+      "predicted_ms": 7721.771,
+      "predicted_per_second": 33.15301632229187,
+      "draft_n": 227,
+      "draft_n_accepted": 179,
+      "wall_s": 20.004,
+      "text_head": " Use the provided starter code and format. Make sure your code is fully correct and passes all tests. \n### Answer: (use the provided format with backticks)\n\n```python\nfrom typing import List\n\nclass So",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 2
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 12084.652,
+      "prompt_per_second": 677.884642437366,
+      "predicted_n": 256,
+      "predicted_ms": 8274.841,
+      "predicted_per_second": 30.937150333160478,
+      "draft_n": 241,
+      "draft_n_accepted": 174,
+      "wall_s": 20.383,
+      "text_head": " Use the provided starter code and format. Make sure the code is complete and correct. Focus on the LAST problem only. Do not include any other problems. The solution should be efficient and handle al",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 3
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 12018.692,
+      "prompt_per_second": 681.604953350997,
+      "predicted_n": 256,
+      "predicted_ms": 7797.221,
+      "predicted_per_second": 32.83221034776365,
+      "draft_n": 231,
+      "draft_n_accepted": 178,
+      "wall_s": 19.84,
+      "text_head": " Use the provided starter code and format. Make sure the code is correct and passes all tests. \n### Answer: (use the provided format with backticks)\n\n```python\nfrom typing import List\n\nclass Solution:",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 4
+    }
+  ],
+  "per_length": [
+    {
+      "length": 1024,
+      "reps": 4,
+      "pp_tps_med": 393.16,
+      "pp_tps_min": 366.37,
+      "pp_tps_max": 397.02,
+      "ttft_ms_med": 2604.79,
+      "tg_tps_med": 32.73,
+      "itl_ms_med": 30.557,
+      "accept_pct": 78.7,
+      "wall_s_med": 9.57
+    },
+    {
+      "length": 8192,
+      "reps": 4,
+      "pp_tps_med": 676.45,
+      "pp_tps_min": 668.89,
+      "pp_tps_max": 681.6,
+      "ttft_ms_med": 12110.25,
+      "tg_tps_med": 32.99,
+      "itl_ms_med": 30.311,
+      "accept_pct": 76.8,
+      "wall_s_med": 19.92
+    }
+  ]
+}

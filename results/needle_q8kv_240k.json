@@ -1,0 +1,66 @@
+{
+  "server": "http://localhost:8000",
+  "model": "deepseek-v4-flash",
+  "results": [
+    {
+      "depth_pct": 50,
+      "prompt_tokens": 8029,
+      "completion_tokens": 40,
+      "found_in_content": true,
+      "found_in_reasoning": true,
+      "passed": true,
+      "finish_reason": "stop",
+      "answer": "PLUM-7741-QX",
+      "reasoning_chars": 121,
+      "prefill_tps": 717.2006218894918,
+      "decode_tps": 35.460206998958355,
+      "wall_s": 12.3,
+      "ctx_target": 8000
+    },
+    {
+      "depth_pct": 10,
+      "prompt_tokens": 239457,
+      "completion_tokens": 41,
+      "found_in_content": true,
+      "found_in_reasoning": true,
+      "passed": true,
+      "finish_reason": "stop",
+      "answer": "PLUM-7741-QX",
+      "reasoning_chars": 120,
+      "prefill_tps": 490.5555051425236,
+      "decode_tps": 25.539713319832583,
+      "wall_s": 490.0,
+      "ctx_target": 240000
+    },
+    {
+      "depth_pct": 50,
+      "prompt_tokens": 239457,
+      "completion_tokens": 39,
+      "found_in_content": true,
+      "found_in_reasoning": true,
+      "passed": true,
+      "finish_reason": "stop",
+      "answer": "PLUM-7741-QX",
+      "reasoning_chars": 116,
+      "prefill_tps": 491.09995791573795,
+      "decode_tps": 25.985136501920902,
+      "wall_s": 489.5,
+      "ctx_target": 240000
+    },
+    {
+      "depth_pct": 90,
+      "prompt_tokens": 239457,
+      "completion_tokens": 45,
+      "found_in_content": true,
+      "found_in_reasoning": true,
+      "passed": true,
+      "finish_reason": "stop",
+      "answer": "PLUM-7741-QX",
+      "reasoning_chars": 129,
+      "prefill_tps": 491.2092575294234,
+      "decode_tps": 26.617170559279987,
+      "wall_s": 489.6,
+      "ctx_target": 240000
+    }
+  ]
+}

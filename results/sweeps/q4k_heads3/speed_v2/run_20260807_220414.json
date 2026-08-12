@@ -1,0 +1,167 @@
+{
+  "server": {
+    "base_url": "http://127.0.0.1:8000",
+    "alias": "deepseek-v4-flash",
+    "n_ctx": 262144,
+    "build": "b10290-c8e03ce81"
+  },
+  "settings": {
+    "tag": "q4k_heads3",
+    "lengths": [
+      1024,
+      8192
+    ],
+    "n_predict": 256,
+    "num_prompts": 4,
+    "source": "lcb",
+    "timestamp": "20260807_220414"
+  },
+  "rows": [
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2860.636,
+      "prompt_per_second": 357.9623552245025,
+      "predicted_n": 256,
+      "predicted_ms": 8460.019,
+      "predicted_per_second": 30.25997932155944,
+      "draft_n": 273,
+      "draft_n_accepted": 163,
+      "wall_s": 11.332,
+      "text_head": " Ensure you read from stdin and write to stdout.\n\"\"\"\n\n# Solution:\n# For each k that divides n, we partition the array into n/k groups of size k.\n# For each such k, compute the maximum and minimum grou",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 1
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2801.852,
+      "prompt_per_second": 365.4725517265009,
+      "predicted_n": 241,
+      "predicted_ms": 6669.026,
+      "predicted_per_second": 36.137211041012584,
+      "draft_n": 213,
+      "draft_n_accepted": 170,
+      "wall_s": 9.482,
+      "text_head": " Use the provided starter code and format. Make sure your code handles all edge cases and is efficient. \n```python\nclass Solution:\n    def minExtraChar(self, s: str, dictionary: List[str]) -> int:\n   ",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 2
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2783.467,
+      "prompt_per_second": 367.8865242519491,
+      "predicted_n": 213,
+      "predicted_ms": 6349.487,
+      "predicted_per_second": 33.546017182175504,
+      "draft_n": 204,
+      "draft_n_accepted": 145,
+      "wall_s": 9.144,
+      "text_head": " Use the provided starter code and enclose your code within delimiters.\n\n### Response:\n```python\nfrom typing import List\n\nclass Solution:\n    def longestSemiRepetitiveSubstring(self, s: str) -> int:\n ",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 3
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2776.881,
+      "prompt_per_second": 368.75905017175745,
+      "predicted_n": 256,
+      "predicted_ms": 7846.307,
+      "predicted_per_second": 32.62681411777541,
+      "draft_n": 252,
+      "draft_n_accepted": 171,
+      "wall_s": 10.635,
+      "text_head": " Do not add any tests or testcases. Do not import modules. Do not include main. Just write the class Solution with the method. Ensure the code is syntactically correct and uses the provided starter co",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 4
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 12924.634,
+      "prompt_per_second": 633.828393128966,
+      "predicted_n": 256,
+      "predicted_ms": 6787.347,
+      "predicted_per_second": 37.71724062435588,
+      "draft_n": 214,
+      "draft_n_accepted": 183,
+      "wall_s": 19.738,
+      "text_head": " Use the provided starter code and format. Make sure your code passes all tests.\n\n### Response:\n```python\nclass Solution:\n    def maximumSumQueries(self, nums1: List[int], nums2: List[int], queries: L",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 1
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 17111.907,
+      "prompt_per_second": 478.7309795454125,
+      "predicted_n": 256,
+      "predicted_ms": 7382.899,
+      "predicted_per_second": 34.674726012099036,
+      "draft_n": 219,
+      "draft_n_accepted": 182,
+      "wall_s": 24.518,
+      "text_head": " Use the provided starter code and format. Make sure your solution is complete and handles all edge cases.\n\n### Question:\nYou are given a 0-indexed array words containing n strings.\nLet's define a joi",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 2
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 13023.845,
+      "prompt_per_second": 629.0001147894496,
+      "predicted_n": 256,
+      "predicted_ms": 7118.193,
+      "predicted_per_second": 35.9641836067103,
+      "draft_n": 221,
+      "draft_n_accepted": 181,
+      "wall_s": 20.166,
+      "text_head": " Use the provided starter code and format. Enclose your code with delimiters ```python ... ```.\n### Answer: (use the provided format with backticks)\n\n```python\nfrom typing import List\n\nclass Solution:",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 3
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 13042.078,
+      "prompt_per_second": 628.1207641911052,
+      "predicted_n": 256,
+      "predicted_ms": 7466.244,
+      "predicted_per_second": 34.2876552119111,
+      "draft_n": 237,
+      "draft_n_accepted": 176,
+      "wall_s": 20.533,
+      "text_head": " Use the provided starter code and format. Make sure your code is syntactically correct and uses the provided class and method signatures. Include all imports needed. Do not include any extra text out",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 4
+    }
+  ],
+  "per_length": [
+    {
+      "length": 1024,
+      "reps": 4,
+      "pp_tps_med": 366.68,
+      "pp_tps_min": 357.96,
+      "pp_tps_max": 368.76,
+      "ttft_ms_med": 2792.66,
+      "tg_tps_med": 33.09,
+      "itl_ms_med": 30.23,
+      "accept_pct": 68.9,
+      "wall_s_med": 10.06
+    },
+    {
+      "length": 8192,
+      "reps": 4,
+      "pp_tps_med": 628.56,
+      "pp_tps_min": 478.73,
+      "pp_tps_max": 633.83,
+      "ttft_ms_med": 13032.96,
+      "tg_tps_med": 35.32,
+      "itl_ms_med": 28.322,
+      "accept_pct": 81.0,
+      "wall_s_med": 20.35
+    }
+  ]
+}

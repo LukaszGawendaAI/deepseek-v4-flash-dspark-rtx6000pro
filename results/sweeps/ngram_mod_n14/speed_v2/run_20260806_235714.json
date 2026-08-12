@@ -1,0 +1,167 @@
+{
+  "server": {
+    "base_url": "http://127.0.0.1:8000",
+    "alias": "deepseek-v4-flash",
+    "n_ctx": 32768,
+    "build": "b10290-c8e03ce81"
+  },
+  "settings": {
+    "tag": "ngram_mod_n14",
+    "lengths": [
+      1024,
+      8192
+    ],
+    "n_predict": 256,
+    "num_prompts": 4,
+    "source": "lcb",
+    "timestamp": "20260806_235714"
+  },
+  "rows": [
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2067.676,
+      "prompt_per_second": 495.2420011645925,
+      "predicted_n": 256,
+      "predicted_ms": 8417.124,
+      "predicted_per_second": 30.414188979513668,
+      "draft_n": 64,
+      "draft_n_accepted": 2,
+      "wall_s": 10.496,
+      "text_head": " Ensure the code is efficient and handles all edge cases.\n\n```python\nimport sys\n\ndef solve():\n    data = sys.stdin.buffer.read().split()\n    it = iter(data)\n    t = int(next(it))\n    out_lines = []\n  ",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 1
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2000.423,
+      "prompt_per_second": 511.89173489806905,
+      "predicted_n": 256,
+      "predicted_ms": 7728.94,
+      "predicted_per_second": 33.12226514890787,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "wall_s": 9.741,
+      "text_head": " Use the provided starter code and format. Make sure your code includes all imports and the solution class. \n### Answer: (use the provided format with backticks)\n\n```python\nfrom typing import List\n\ncl",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 2
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 1983.896,
+      "prompt_per_second": 516.1560888272369,
+      "predicted_n": 216,
+      "predicted_ms": 9123.579,
+      "predicted_per_second": 23.674919677902718,
+      "draft_n": 192,
+      "draft_n_accepted": 6,
+      "wall_s": 11.118,
+      "text_head": " Use the provided starter code and format. Ensure the code is within the delimiters.\n\n### Answer: (use the provided format with backticks)</think>```python\nclass Solution:\n    def longestSemiRepetitiv",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 3
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2022.893,
+      "prompt_per_second": 506.20571626873,
+      "predicted_n": 27,
+      "predicted_ms": 819.435,
+      "predicted_per_second": 32.949532299694305,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "wall_s": 2.853,
+      "text_head": " You must output only the solution code, not any additional explanation.\n### Answer: (use the provided format with backticks)",
+      "decode_valid": false,
+      "length": 1024,
+      "rep": 4
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 9472.187,
+      "prompt_per_second": 864.8477906950105,
+      "predicted_n": 76,
+      "predicted_ms": 4149.193,
+      "predicted_per_second": 18.31681486014268,
+      "draft_n": 128,
+      "draft_n_accepted": 13,
+      "wall_s": 13.647,
+      "text_head": " Ensure the code is syntactically correct and uses the provided starter code. The solution should handle edge cases and be efficient for the given constraints. Use the format with backticks.\n```python",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 1
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 9615.983,
+      "prompt_per_second": 851.914983626739,
+      "predicted_n": 256,
+      "predicted_ms": 7873.331,
+      "predicted_per_second": 32.51482758695144,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "wall_s": 17.514,
+      "text_head": " Use the provided starter code and format. Make sure your solution is complete and handles all edge cases. The code should be efficient enough to pass the constraints. Do not include any other text or",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 2
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 9574.045,
+      "prompt_per_second": 855.6466989657977,
+      "predicted_n": 256,
+      "predicted_ms": 10470.329,
+      "predicted_per_second": 24.45004354686467,
+      "draft_n": 192,
+      "draft_n_accepted": 8,
+      "wall_s": 20.07,
+      "text_head": " Use the provided starter code and format. Enclose your code with delimiters.\n### Answer: (use the provided format with backticks)\n\n```python\nfrom typing import List\n\nclass Solution:\n    def maxNonDec",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 3
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 9540.911,
+      "prompt_per_second": 858.6182179039297,
+      "predicted_n": 256,
+      "predicted_ms": 7841.737,
+      "predicted_per_second": 32.64582834134835,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "wall_s": 17.409,
+      "text_head": " You must enclose your final code within delimiters.\n### Answer: (use the provided format with backticks)\n\n```python\nclass Solution:\n    def minimumChanges(self, s: str, k: int) -> int:\n        n = le",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 4
+    }
+  ],
+  "per_length": [
+    {
+      "length": 1024,
+      "reps": 4,
+      "pp_tps_med": 509.05,
+      "pp_tps_min": 495.24,
+      "pp_tps_max": 516.16,
+      "ttft_ms_med": 2011.66,
+      "tg_tps_med": 30.41,
+      "itl_ms_med": 32.879,
+      "accept_pct": 3.1,
+      "wall_s_med": 10.12
+    },
+    {
+      "length": 8192,
+      "reps": 4,
+      "pp_tps_med": 857.13,
+      "pp_tps_min": 851.91,
+      "pp_tps_max": 864.85,
+      "ttft_ms_med": 9557.48,
+      "tg_tps_med": 28.48,
+      "itl_ms_med": 35.827,
+      "accept_pct": 6.6,
+      "wall_s_med": 17.46
+    }
+  ]
+}

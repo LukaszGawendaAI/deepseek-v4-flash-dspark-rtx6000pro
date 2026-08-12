@@ -1,0 +1,151 @@
+name: deepseek_v4_flash_dspark
+
+networks:
+  server:
+    driver: bridge
+
+# ============================================================================
+# DeepSeek-V4-Flash-0731 (UD-Q4_K_XL) + DSpark drafter
+# Tuned for 1x RTX PRO 6000 (96GB VRAM) + 96GB RAM. Every value below was
+# measured, not guessed - see ../README.md for the evidence and the caveats.
+#
+#   decode ~32 t/s | 512K context | 93.3% pass@1 | ~92GB VRAM / 77GB RAM
+#
+# Weights download themselves on first start (~155GB) into the mounted
+# llama.cpp cache. No setup script; just `docker compose up -d` and wait.
+#
+# The four non-obvious settings, one line each:
+#   --n-cpu-moe 19         19 of 40 expert layers in RAM; lower = faster to OOM
+#   --n-cpu-moe-draft 99   the drafter's experts in RAM too. Counterintuitive,
+#                          worth +17%: frees 10.2GB = 3 more target layers
+#   --spec-draft-n-max 3   measured peak (2/3/4/5 = 32.7/33.4/31.3/30.2 t/s)
+#   --cache-type-* q8_0    halves the KV cache -> 3x the context, free
+#
+# Image is PINNED. DSpark needs >= b10228, and b10259-b10268 fail to load the
+# drafter. b10290 is the newest tag published to ghcr.
+#
+# If it OOMs: raise N_CPU_MOE (GPU OOM) or lower CTX (host OOM). Never raise
+# N_CPU_MOE to fix a host OOM - higher N puts MORE in RAM, not less.
+#
+# Variants (all measured):
+#   CTX=262144  ...  ~32.4 t/s, most headroom
+#   CTX=786432  ...  ~32.1 t/s, only ~1.4GB VRAM spare
+#   CTX=1048576 N_CPU_MOE=20  ...  ~29.2 t/s, 1M context
+# ============================================================================
+
+services:
+  deepseek:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda-b10290
+    container_name: deepseek_v4_flash_dspark
+    networks:
+      - server
+
+    ports:
+      - "${LLAMA_HOST_PORT:-8000}:8000"
+
+    ipc: host
+    gpus: all
+
+    environment:
+      # Read from your shell if set. Nothing is embedded in this file, and the
+      # model is public, so a token is optional (it only lifts rate limits).
+      HF_TOKEN: ${HF_TOKEN:-}
+      HUGGING_FACE_HUB_TOKEN: ${HF_TOKEN:-}
+      LLAMA_CACHE: /root/.cache/llama.cpp
+      CUDA_VISIBLE_DEVICES: "0"
+      # Under --no-mmap, CUDA otherwise host-pins large staging buffers.
+      GGML_CUDA_NO_PINNED: "1"
+
+    volumes:
+      # ~155GB lands here on first run and is reused after that.
+      - ${LLAMA_CACHE_DIR:-${HOME}/.cache/llama.cpp}:/root/.cache/llama.cpp
+
+    command:
+      # ---- model: fetched on first start ----
+      # The DSpark drafter is a sidecar in the same repo; llama.cpp pulls it
+      # automatically when --spec-type draft-dspark is set, so no -md is needed.
+      # If a build ever fails to find it, add:
+      #   -hfd unsloth/DeepSeek-V4-Flash-0731-GGUF
+      - -hf
+      - ${HF_REPO:-unsloth/DeepSeek-V4-Flash-0731-GGUF:UD-Q4_K_XL}
+
+      - --alias
+      - deepseek-v4-flash
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+
+      # ---- speculative decoding ----
+      - --spec-type
+      - draft-dspark
+      - --spec-draft-n-max
+      - "${SPEC_N:-3}"
+      # Drafter layers on GPU. It must span the same devices as the target and
+      # borrows the target's embeddings, so never pass -devd.
+      - -ngld
+      - "99"
+      # ...but its EXPERT weights go to RAM (99 = all 3 of its layers). This is
+      # the single biggest win in the whole config.
+      - --n-cpu-moe-draft
+      - "${NCMOED:-99}"
+
+      # ---- GPU / RAM split ----
+      - -ngl
+      - "999"
+      - --n-cpu-moe
+      - "${N_CPU_MOE:-19}"
+      # Stop llama.cpp's auto-planner silently overriding the split above.
+      - --fit
+      - "off"
+      - --no-mmap
+      - --threads
+      - "${THREADS:-10}"
+
+      # ---- context ----
+      - -c
+      - "${CTX:-524288}"
+      - --ubatch-size
+      - "${UBATCH:-2048}"
+      - --batch-size
+      - "${BATCH:-2048}"
+      - -fa
+      - "on"
+
+      # q8_0 KV halves the cache, which is what buys the context. Verified:
+      # needle retrieval 4/4 at 240K, identical to f16, for 1-2% of prefill.
+      # The drafter keeps its own cache and inherits -c, so quantize it too.
+      - --cache-type-k
+      - "${CACHE_K:-q8_0}"
+      - --cache-type-v
+      - "${CACHE_V:-q8_0}"
+      - --spec-draft-type-k
+      - "${CACHE_K_DRAFT:-q8_0}"
+      - --spec-draft-type-v
+      - "${CACHE_V_DRAFT:-q8_0}"
+
+      - --parallel
+      - "1"
+      - --metrics
+      - --jinja
+
+      # DeepSeek-V4-Flash-0731 card values. top-k 0 disables llama.cpp's
+      # built-in default of 40, which otherwise truncates harder than top_p.
+      - --temp
+      - "${TEMP:-1.0}"
+      - --top-p
+      - "${TOP_P:-0.95}"
+      - --top-k
+      - "${TOP_K:-0}"
+      - --min-p
+      - "${MIN_P:-0.0}"
+
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 60
+      # First start downloads ~155GB before it can serve.
+      start_period: 180m
+
+    restart: "no"

@@ -1,0 +1,167 @@
+{
+  "server": {
+    "base_url": "http://127.0.0.1:8000",
+    "alias": "deepseek-v4-flash",
+    "n_ctx": 32768,
+    "build": "b10290-c8e03ce81"
+  },
+  "settings": {
+    "tag": "iq4_base_n19",
+    "lengths": [
+      1024,
+      8192
+    ],
+    "n_predict": 256,
+    "num_prompts": 4,
+    "source": "lcb",
+    "timestamp": "20260806_230657"
+  },
+  "rows": [
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2561.863,
+      "prompt_per_second": 399.7091179348779,
+      "predicted_n": 256,
+      "predicted_ms": 9064.028,
+      "predicted_per_second": 28.2435138108576,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "wall_s": 11.637,
+      "text_head": " Ensure the code is efficient and handles all edge cases.\n\n```python\nimport sys\n\ndef solve():\n    data = sys.stdin.buffer.read().split()\n    it = iter(data)\n    t = int(next(it))\n    out_lines = []\n  ",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 1
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2524.001,
+      "prompt_per_second": 405.7050690550439,
+      "predicted_n": 256,
+      "predicted_ms": 9050.512,
+      "predicted_per_second": 28.285692566343204,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "wall_s": 11.585,
+      "text_head": " Use the provided starter code and format. Ensure the code is syntactically correct and includes all necessary imports. The code will be run directly (no __main__ block needed). Provide the final answ",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 2
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2517.014,
+      "prompt_per_second": 406.83126911491155,
+      "predicted_n": 256,
+      "predicted_ms": 9179.039,
+      "predicted_per_second": 27.889629840335136,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "wall_s": 11.707,
+      "text_head": " Ensure the code is syntactically correct and includes all necessary imports and typing. Use the starter code and format provided. The solution should be efficient enough to pass the given constraints",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 3
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2504.949,
+      "prompt_per_second": 408.79075781582776,
+      "predicted_n": 256,
+      "predicted_ms": 9056.872,
+      "predicted_per_second": 28.26582952701551,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "wall_s": 11.572,
+      "text_head": " Use the provided starter code and format. Ensure the code is syntactically correct and properly formatted.</think>### Approach\n\nWe need to construct a k-avoiding array of length `n` with the minimum ",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 4
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 11633.086,
+      "prompt_per_second": 704.198352870425,
+      "predicted_n": 256,
+      "predicted_ms": 9159.696,
+      "predicted_per_second": 27.948525802603058,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "wall_s": 20.818,
+      "text_head": " Ensure you use the provided starter code and enclose your code within delimiters.\n### Answer: (use the provided format with backticks)\n\n```python\nfrom typing import List\n\nclass Solution:\n    def maxi",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 1
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 11676.099,
+      "prompt_per_second": 701.6041916054326,
+      "predicted_n": 256,
+      "predicted_ms": 9157.739,
+      "predicted_per_second": 27.95449837563617,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "wall_s": 20.86,
+      "text_head": " Ensure you use the provided class and method signature.\n```python\nclass Solution:\n    def minimizeConcatenatedLength(self, words: List[str]) -> int:\n        # dp[i][c1][c2] = minimum length of concat",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 2
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 11603.211,
+      "prompt_per_second": 706.0114652745693,
+      "predicted_n": 256,
+      "predicted_ms": 9174.093,
+      "predicted_per_second": 27.904665889042107,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "wall_s": 20.802,
+      "text_head": " Use the provided starter code and format. Make sure the code is syntactically correct and uses the provided class and method names. Do NOT include any external libraries. Do NOT include any tests. Do",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 3
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 11665.81,
+      "prompt_per_second": 702.222991802541,
+      "predicted_n": 256,
+      "predicted_ms": 9364.018,
+      "predicted_per_second": 27.338691574492916,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "wall_s": 21.055,
+      "text_head": " You must enclose your final code in code delimiters. Ensure your code has no indentation errors. \n### Answer: (use the provided format with backticks)\n\n```python\nfrom typing import List\n\nclass Soluti",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 4
+    }
+  ],
+  "per_length": [
+    {
+      "length": 1024,
+      "reps": 4,
+      "pp_tps_med": 406.27,
+      "pp_tps_min": 399.71,
+      "pp_tps_max": 408.79,
+      "ttft_ms_med": 2520.51,
+      "tg_tps_med": 28.25,
+      "itl_ms_med": 35.392,
+      "accept_pct": null,
+      "wall_s_med": 11.61
+    },
+    {
+      "length": 8192,
+      "reps": 4,
+      "pp_tps_med": 703.21,
+      "pp_tps_min": 701.6,
+      "pp_tps_max": 706.01,
+      "ttft_ms_med": 11649.45,
+      "tg_tps_med": 27.93,
+      "itl_ms_med": 35.808,
+      "accept_pct": null,
+      "wall_s_med": 20.84
+    }
+  ]
+}

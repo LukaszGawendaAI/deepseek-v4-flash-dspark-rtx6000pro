@@ -1,0 +1,4 @@
+timestamp,tag,n_cpu_moe,spec_type,spec_n,draft_place,ctx,vram_used_mib,vram_total_mib,ram_used_gib,ram_free_gib,load_s
+20260807_203930,q4_base,19,none,0,-,262144,90041,97887,67,24,40
+20260807_210807,q4_dspark_gpu,22,draft-dspark,2,gpu,262144,91855,97887,77,14,40
+20260807_213136,q4_dspark_cpu,19,draft-dspark,2,cpu,262144,92391,97887,77,14,41

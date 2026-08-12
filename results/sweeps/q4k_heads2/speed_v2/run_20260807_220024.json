@@ -1,0 +1,167 @@
+{
+  "server": {
+    "base_url": "http://127.0.0.1:8000",
+    "alias": "deepseek-v4-flash",
+    "n_ctx": 262144,
+    "build": "b10290-c8e03ce81"
+  },
+  "settings": {
+    "tag": "q4k_heads2",
+    "lengths": [
+      1024,
+      8192
+    ],
+    "n_predict": 256,
+    "num_prompts": 4,
+    "source": "lcb",
+    "timestamp": "20260807_220024"
+  },
+  "rows": [
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2805.484,
+      "prompt_per_second": 364.99940830174046,
+      "predicted_n": 25,
+      "predicted_ms": 925.941,
+      "predicted_per_second": 26.99956044715592,
+      "draft_n": 24,
+      "draft_n_accepted": 13,
+      "wall_s": 3.743,
+      "text_head": " Ensure you read from stdin and write to stdout.\n\nUse the provided format:\n```python\n# YOUR CODE HERE\n```",
+      "decode_valid": false,
+      "length": 1024,
+      "rep": 1
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2791.46,
+      "prompt_per_second": 366.83312675087586,
+      "predicted_n": 256,
+      "predicted_ms": 7456.682,
+      "predicted_per_second": 34.3316236363573,
+      "draft_n": 193,
+      "draft_n_accepted": 158,
+      "wall_s": 10.258,
+      "text_head": " Use the provided starter code and format. Make sure your code reads valid input and writes the output. Do not add any explanation outside of the code block. The code you output will be executed direc",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 2
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2749.79,
+      "prompt_per_second": 372.39207357652765,
+      "predicted_n": 175,
+      "predicted_ms": 4960.368,
+      "predicted_per_second": 35.27964054279843,
+      "draft_n": 128,
+      "draft_n_accepted": 110,
+      "wall_s": 7.722,
+      "text_head": " Use the provided starter code and enclose your code within delimiters.\n```python\nclass Solution:\n    def longestSemiRepetitiveSubstring(self, s: str) -> int:\n        n = len(s)\n        ans = 0\n      ",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 3
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2749.887,
+      "prompt_per_second": 372.37893775271493,
+      "predicted_n": 198,
+      "predicted_ms": 6119.089,
+      "predicted_per_second": 32.35775782963771,
+      "draft_n": 158,
+      "draft_n_accepted": 119,
+      "wall_s": 8.879,
+      "text_head": " You may use the starter code provided in the problem specification.\n```python\nclass Solution:\n    def minimumSum(self, n: int, k: int) -> int:\n        # We need to pick n distinct positive integers w",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 4
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 12780.015,
+      "prompt_per_second": 641.0008125968553,
+      "predicted_n": 256,
+      "predicted_ms": 7707.174,
+      "predicted_per_second": 33.215806468103615,
+      "draft_n": 196,
+      "draft_n_accepted": 157,
+      "wall_s": 20.512,
+      "text_head": " Use the provided starter code and format. Make sure your solution handles edge cases and is efficient.\n\n### Response:\n```python\nclass Solution:\n    def maximumSumQueries(self, nums1: List[int], nums2",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 1
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 12811.009,
+      "prompt_per_second": 639.450023023167,
+      "predicted_n": 256,
+      "predicted_ms": 7550.151,
+      "predicted_per_second": 33.9066066360792,
+      "draft_n": 190,
+      "draft_n_accepted": 159,
+      "wall_s": 20.385,
+      "text_head": " Use the provided starter code and format. Make sure your solution handles edge cases and is efficient.\n\n### Solution:\n```python\nfrom typing import List\n\nclass Solution:\n    def minimizeConcatenatedLe",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 2
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 12793.313,
+      "prompt_per_second": 640.334524763054,
+      "predicted_n": 256,
+      "predicted_ms": 7517.671,
+      "predicted_per_second": 34.05309969005028,
+      "draft_n": 187,
+      "draft_n_accepted": 161,
+      "wall_s": 20.337,
+      "text_head": " Use the provided starter code and format. Enclose your code with delimiters.\n### Answer: (use the provided format with backticks)\n\n```python\nfrom typing import List\n\nclass Solution:\n    def maxNonDec",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 3
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 12852.06,
+      "prompt_per_second": 637.4075440046188,
+      "predicted_n": 256,
+      "predicted_ms": 7968.019,
+      "predicted_per_second": 32.12843744474003,
+      "draft_n": 204,
+      "draft_n_accepted": 153,
+      "wall_s": 20.845,
+      "text_head": " Use the provided starter code and format. Make sure your code reads no input and writes no output, and only provides the class as specified. Enclose your code within delimiters. \n### Answer: (use the",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 4
+    }
+  ],
+  "per_length": [
+    {
+      "length": 1024,
+      "reps": 4,
+      "pp_tps_med": 369.61,
+      "pp_tps_min": 365.0,
+      "pp_tps_max": 372.39,
+      "ttft_ms_med": 2770.67,
+      "tg_tps_med": 34.33,
+      "itl_ms_med": 29.128,
+      "accept_pct": 80.8,
+      "wall_s_med": 8.3
+    },
+    {
+      "length": 8192,
+      "reps": 4,
+      "pp_tps_med": 639.89,
+      "pp_tps_min": 637.41,
+      "pp_tps_max": 641.0,
+      "ttft_ms_med": 12802.16,
+      "tg_tps_med": 33.56,
+      "itl_ms_med": 29.799,
+      "accept_pct": 81.1,
+      "wall_s_med": 20.45
+    }
+  ]
+}

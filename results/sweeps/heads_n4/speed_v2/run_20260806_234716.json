@@ -1,0 +1,167 @@
+{
+  "server": {
+    "base_url": "http://127.0.0.1:8000",
+    "alias": "deepseek-v4-flash",
+    "n_ctx": 32768,
+    "build": "b10290-c8e03ce81"
+  },
+  "settings": {
+    "tag": "heads_n4",
+    "lengths": [
+      1024,
+      8192
+    ],
+    "n_predict": 256,
+    "num_prompts": 4,
+    "source": "lcb",
+    "timestamp": "20260806_234716"
+  },
+  "rows": [
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2593.351,
+      "prompt_per_second": 394.85592193266547,
+      "predicted_n": 256,
+      "predicted_ms": 8186.735,
+      "predicted_per_second": 31.270097297640636,
+      "draft_n": 260,
+      "draft_n_accepted": 190,
+      "wall_s": 10.791,
+      "text_head": " Ensure you read from stdin, solve, and write to stdout. Provide the final code in backticks below.\n```python\n\n``` \n\"\"\"\n\n### 2. **Solution**\n```python\nimport sys\nfrom math import gcd\n\ndef solve():\n   ",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 1
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2558.621,
+      "prompt_per_second": 400.21558487951125,
+      "predicted_n": 256,
+      "predicted_ms": 8063.763,
+      "predicted_per_second": 31.746964785547394,
+      "draft_n": 256,
+      "draft_n_accepted": 190,
+      "wall_s": 10.633,
+      "text_head": " Do not use any backticps in the final answer. Ensure that the code is complete and correct. Use the provided starter code and enclose your code within delimiters.\n\n### Answer: (use the provided forma",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 2
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2584.026,
+      "prompt_per_second": 396.28084237542504,
+      "predicted_n": 246,
+      "predicted_ms": 7892.7,
+      "predicted_per_second": 31.168041354669505,
+      "draft_n": 248,
+      "draft_n_accepted": 184,
+      "wall_s": 10.488,
+      "text_head": " Use the provided starter code and format. Ensure the code is syntactically correct and includes all necessary imports.\n```python\nfrom typing import List\n\nclass Solution:\n    def longestSemiRepetitive",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 3
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2579.33,
+      "prompt_per_second": 397.0023223085065,
+      "predicted_n": 256,
+      "predicted_ms": 11515.737,
+      "predicted_per_second": 22.23044864605713,
+      "draft_n": 364,
+      "draft_n_accepted": 162,
+      "wall_s": 14.107,
+      "text_head": " Use the provided starter code and format. Ensure the code is syntactically correct and includes all necessary imports. The code should read from standard input and write to standard output. If the pr",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 4
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 12041.073,
+      "prompt_per_second": 680.3380396414838,
+      "predicted_n": 256,
+      "predicted_ms": 7947.252,
+      "predicted_per_second": 32.212392409351054,
+      "draft_n": 250,
+      "draft_n_accepted": 192,
+      "wall_s": 20.013,
+      "text_head": " Use the provided starter code and format. Make sure your code is fully correct and passes all tests, including edge cases.\n### Answer: (use the provided format with backticks)\n\n```python\nfrom typing ",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 1
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 11852.882,
+      "prompt_per_second": 691.1399269814717,
+      "predicted_n": 256,
+      "predicted_ms": 8633.442,
+      "predicted_per_second": 29.652136424846546,
+      "draft_n": 271,
+      "draft_n_accepted": 187,
+      "wall_s": 20.511,
+      "text_head": " Ensure you use the provided class and method signature.\n```python\nclass Solution:\n    def minimizeConcatenatedLength(self, words: List[str]) -> int:\n        \n```\n\n\n### Answer: (use the provided forma",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 2
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 11858.117,
+      "prompt_per_second": 690.83480960763,
+      "predicted_n": 256,
+      "predicted_ms": 7842.673,
+      "predicted_per_second": 32.64193215756924,
+      "draft_n": 244,
+      "draft_n_accepted": 193,
+      "wall_s": 19.724,
+      "text_head": " Use the provided starter code and format. Make sure the code is complete and correct. Focus on correctness, efficiency, and readability. Do not include any extra text outside the code block.</think>`",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 3
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 11934.157,
+      "prompt_per_second": 686.4330677064162,
+      "predicted_n": 256,
+      "predicted_ms": 8663.969,
+      "predicted_per_second": 29.54765881549207,
+      "draft_n": 272,
+      "draft_n_accepted": 185,
+      "wall_s": 20.623,
+      "text_head": " Do not add any explanation outside the code. The code must be enclosed in ```python``` markdown. Ensure that the solution is correct and efficient for the constraints. Use the provided starter code a",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 4
+    }
+  ],
+  "per_length": [
+    {
+      "length": 1024,
+      "reps": 4,
+      "pp_tps_med": 396.64,
+      "pp_tps_min": 394.86,
+      "pp_tps_max": 400.22,
+      "ttft_ms_med": 2581.68,
+      "tg_tps_med": 31.22,
+      "itl_ms_med": 32.032,
+      "accept_pct": 64.4,
+      "wall_s_med": 10.71
+    },
+    {
+      "length": 8192,
+      "reps": 4,
+      "pp_tps_med": 688.63,
+      "pp_tps_min": 680.34,
+      "pp_tps_max": 691.14,
+      "ttft_ms_med": 11896.14,
+      "tg_tps_med": 30.93,
+      "itl_ms_med": 32.384,
+      "accept_pct": 73.0,
+      "wall_s_med": 20.26
+    }
+  ]
+}

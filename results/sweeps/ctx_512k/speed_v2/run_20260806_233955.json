@@ -1,0 +1,167 @@
+{
+  "server": {
+    "base_url": "http://127.0.0.1:8000",
+    "alias": "deepseek-v4-flash",
+    "n_ctx": 524288,
+    "build": "b10290-c8e03ce81"
+  },
+  "settings": {
+    "tag": "ctx_512k",
+    "lengths": [
+      1024,
+      8192
+    ],
+    "n_predict": 256,
+    "num_prompts": 4,
+    "source": "lcb",
+    "timestamp": "20260806_233955"
+  },
+  "rows": [
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2619.329,
+      "prompt_per_second": 390.9398170294758,
+      "predicted_n": 256,
+      "predicted_ms": 7688.63,
+      "predicted_per_second": 33.295918778768126,
+      "draft_n": 228,
+      "draft_n_accepted": 178,
+      "wall_s": 10.32,
+      "text_head": " Ensure the code is efficient and handles all edge cases. The code must read from stdin and write to stdout.\n\n```python\nimport sys\nfrom math import gcd\n\ndef solve():\n    data = sys.stdin.buffer.read()",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 1
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2560.514,
+      "prompt_per_second": 399.91970362200715,
+      "predicted_n": 251,
+      "predicted_ms": 7246.716,
+      "predicted_per_second": 34.63637874038392,
+      "draft_n": 216,
+      "draft_n_accepted": 179,
+      "wall_s": 9.82,
+      "text_head": " Use the provided starter code and format. Make sure your code passes all tests. \n### Answer: (use the provided format with backticks)\n\n```python\nfrom typing import List\n\nclass Solution:\n    def minEx",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 2
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2591.967,
+      "prompt_per_second": 395.06675818017743,
+      "predicted_n": 243,
+      "predicted_ms": 7961.382,
+      "predicted_per_second": 30.52233896074827,
+      "draft_n": 237,
+      "draft_n_accepted": 164,
+      "wall_s": 10.565,
+      "text_head": " Use the provided starter code and format. Ensure the code is within the delimiters.\n\n### Response:\n```python\nfrom typing import List\n\nclass Solution:\n    def longestSemiRepetitiveSubstring(self, s: s",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 3
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2547.288,
+      "prompt_per_second": 401.9961621928891,
+      "predicted_n": 203,
+      "predicted_ms": 6273.897,
+      "predicted_per_second": 32.35628509680666,
+      "draft_n": 186,
+      "draft_n_accepted": 140,
+      "wall_s": 8.833,
+      "text_head": " Do not mention any of the previous problems. \n### Answer: (use the provided format with backticks)</think>```python\nclass Solution:\n    def minimumSum(self, n: int, k: int) -> int:\n        # We need ",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 4
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 11988.432,
+      "prompt_per_second": 683.3253923448871,
+      "predicted_n": 256,
+      "predicted_ms": 7507.044,
+      "predicted_per_second": 34.101305387313566,
+      "draft_n": 218,
+      "draft_n_accepted": 182,
+      "wall_s": 19.523,
+      "text_head": " You must output code only, with no additional text or explanation.\n### Answer: (use the provided format with backticks)</think>```python\nclass Solution:\n    def maximumSumQueries(self, nums1: List[in",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 1
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 12120.264,
+      "prompt_per_second": 675.8928683401616,
+      "predicted_n": 256,
+      "predicted_ms": 8046.715,
+      "predicted_per_second": 31.8142248109943,
+      "draft_n": 236,
+      "draft_n_accepted": 176,
+      "wall_s": 20.191,
+      "text_head": " Ensure the code is syntactically correct and uses the provided starter code. Use the final code block to provide the solution.\n### Answer: (use the provided format with backticks)\n\n```python\nfrom typ",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 2
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 12084.925,
+      "prompt_per_second": 677.8693289366712,
+      "predicted_n": 256,
+      "predicted_ms": 7460.669,
+      "predicted_per_second": 34.3132767316175,
+      "draft_n": 217,
+      "draft_n_accepted": 182,
+      "wall_s": 19.572,
+      "text_head": " Use the provided starter code and format. \n### Answer: (use the provided format with backticks)\n\n```python\nfrom typing import List\n\nclass Solution:\n    def maxNonDecreasingLength(self, nums1: List[in",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 3
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 11966.421,
+      "prompt_per_second": 684.5822990850814,
+      "predicted_n": 256,
+      "predicted_ms": 7949.824,
+      "predicted_per_second": 32.20197076061055,
+      "draft_n": 234,
+      "draft_n_accepted": 177,
+      "wall_s": 19.94,
+      "text_head": " Use the provided starter code and format. Make sure your code is fully correct and passes all tests, and handle edge cases. Think carefully about the problem.\n\n### Answer: (use the provided format wi",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 4
+    }
+  ],
+  "per_length": [
+    {
+      "length": 1024,
+      "reps": 4,
+      "pp_tps_med": 397.49,
+      "pp_tps_min": 390.94,
+      "pp_tps_max": 402.0,
+      "ttft_ms_med": 2576.24,
+      "tg_tps_med": 32.83,
+      "itl_ms_med": 30.47,
+      "accept_pct": 76.2,
+      "wall_s_med": 10.07
+    },
+    {
+      "length": 8192,
+      "reps": 4,
+      "pp_tps_med": 680.6,
+      "pp_tps_min": 675.89,
+      "pp_tps_max": 684.58,
+      "ttft_ms_med": 12036.68,
+      "tg_tps_med": 33.15,
+      "itl_ms_med": 30.189,
+      "accept_pct": 79.2,
+      "wall_s_med": 19.76
+    }
+  ]
+}

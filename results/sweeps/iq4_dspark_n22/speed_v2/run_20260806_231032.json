@@ -1,0 +1,167 @@
+{
+  "server": {
+    "base_url": "http://127.0.0.1:8000",
+    "alias": "deepseek-v4-flash",
+    "n_ctx": 32768,
+    "build": "b10290-c8e03ce81"
+  },
+  "settings": {
+    "tag": "iq4_dspark_n22",
+    "lengths": [
+      1024,
+      8192
+    ],
+    "n_predict": 256,
+    "num_prompts": 4,
+    "source": "lcb",
+    "timestamp": "20260806_231032"
+  },
+  "rows": [
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 3153.979,
+      "prompt_per_second": 324.66925112690984,
+      "predicted_n": 256,
+      "predicted_ms": 8349.588,
+      "predicted_per_second": 30.66019544916468,
+      "draft_n": 215,
+      "draft_n_accepted": 183,
+      "wall_s": 11.517,
+      "text_head": " Ensure the code reads stdin, solves, writes stdout, and is efficient for the constraints.\n\n```python\nimport sys\n\ndef solve():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    it = iter(",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 1
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2991.573,
+      "prompt_per_second": 342.29483953759444,
+      "predicted_n": 256,
+      "predicted_ms": 9712.846,
+      "predicted_per_second": 26.356847416297963,
+      "draft_n": 252,
+      "draft_n_accepted": 170,
+      "wall_s": 12.717,
+      "text_head": " Use the provided starter code and format. Make sure your code passes all tests. Do not use any external libraries. Do not include any extra text outside the code block. The code should be in a code b",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 2
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2942.751,
+      "prompt_per_second": 347.9737157510098,
+      "predicted_n": 248,
+      "predicted_ms": 9260.583,
+      "predicted_per_second": 26.780171399576027,
+      "draft_n": 240,
+      "draft_n_accepted": 168,
+      "wall_s": 12.216,
+      "text_head": " Use the provided starter code and format. Make sure your code passes all tests and is efficient.\n\n### Solution:\n\n```python\nfrom typing import List\n\nclass Solution:\n    def longestSemiRepetitiveSubstr",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 3
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2917.862,
+      "prompt_per_second": 350.94188827298893,
+      "predicted_n": 183,
+      "predicted_ms": 7238.233,
+      "predicted_per_second": 25.28241353932652,
+      "draft_n": 189,
+      "draft_n_accepted": 120,
+      "wall_s": 10.177,
+      "text_head": " Do not include any other text outside the code block. The code must be within a single code block and must be a complete class definition.\n```python\nclass Solution:\n    def minimumSum(self, n: int, k",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 4
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 13417.416,
+      "prompt_per_second": 610.5497511592397,
+      "predicted_n": 256,
+      "predicted_ms": 8095.628,
+      "predicted_per_second": 31.622006347129588,
+      "draft_n": 210,
+      "draft_n_accepted": 184,
+      "wall_s": 21.54,
+      "text_head": " Use the provided starter code and format. Make sure your code passes all tests.\n### Answer: (use the provided format with backticks)\n\n```python\nfrom typing import List\n\nclass Solution:\n    def maximu",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 1
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 13460.183,
+      "prompt_per_second": 608.6098532241351,
+      "predicted_n": 256,
+      "predicted_ms": 8866.82,
+      "predicted_per_second": 28.87168116641592,
+      "draft_n": 228,
+      "draft_n_accepted": 178,
+      "wall_s": 22.352,
+      "text_head": " Use the provided starter code and format. Make sure your code is fully correct and handles all edge cases. \n### Answer: (use the provided format with backticks)\n\n```python\nfrom typing import List\n\ncl",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 2
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 13404.205,
+      "prompt_per_second": 611.1515005925379,
+      "predicted_n": 256,
+      "predicted_ms": 9624.812,
+      "predicted_per_second": 26.597922120452846,
+      "draft_n": 252,
+      "draft_n_accepted": 171,
+      "wall_s": 23.063,
+      "text_head": " Use the provided starter code and format. Make sure the code is complete and correct. Include all necessary imports. The code will be run in Leetcode environment, so you can use `List` from typing if",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 3
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 13434.382,
+      "prompt_per_second": 609.7787006503165,
+      "predicted_n": 256,
+      "predicted_ms": 8842.101,
+      "predicted_per_second": 28.952394911571353,
+      "draft_n": 231,
+      "draft_n_accepted": 177,
+      "wall_s": 22.301,
+      "text_head": " Ensure the code is syntactically correct and uses the provided starter code. Use the provided format with backticks.\n### Answer: (use the provided format with backticks)\n\n```python\nfrom typing import",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 4
+    }
+  ],
+  "per_length": [
+    {
+      "length": 1024,
+      "reps": 4,
+      "pp_tps_med": 345.13,
+      "pp_tps_min": 324.67,
+      "pp_tps_max": 350.94,
+      "ttft_ms_med": 2967.16,
+      "tg_tps_med": 26.57,
+      "itl_ms_med": 37.641,
+      "accept_pct": 71.5,
+      "wall_s_med": 11.87
+    },
+    {
+      "length": 8192,
+      "reps": 4,
+      "pp_tps_med": 610.16,
+      "pp_tps_min": 608.61,
+      "pp_tps_max": 611.15,
+      "ttft_ms_med": 13425.9,
+      "tg_tps_med": 28.91,
+      "itl_ms_med": 34.588,
+      "accept_pct": 77.1,
+      "wall_s_med": 22.33
+    }
+  ]
+}

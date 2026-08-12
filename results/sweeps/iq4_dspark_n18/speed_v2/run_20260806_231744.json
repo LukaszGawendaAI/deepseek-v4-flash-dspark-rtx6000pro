@@ -1,0 +1,167 @@
+{
+  "server": {
+    "base_url": "http://127.0.0.1:8000",
+    "alias": "deepseek-v4-flash",
+    "n_ctx": 32768,
+    "build": "b10290-c8e03ce81"
+  },
+  "settings": {
+    "tag": "iq4_dspark_n18",
+    "lengths": [
+      1024,
+      8192
+    ],
+    "n_predict": 256,
+    "num_prompts": 4,
+    "source": "lcb",
+    "timestamp": "20260806_231744"
+  },
+  "rows": [
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2489.56,
+      "prompt_per_second": 411.31766255884577,
+      "predicted_n": 256,
+      "predicted_ms": 6839.757,
+      "predicted_per_second": 37.428230271923404,
+      "draft_n": 213,
+      "draft_n_accepted": 183,
+      "wall_s": 9.34,
+      "text_head": " Ensure the code is efficient and handles all edge cases.\n\n```python\nimport sys\n\ndef solve():\n    data = sys.stdin.buffer.read().split()\n    it = iter(data)\n    t = int(next(it))\n    out_lines = []\n  ",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 1
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2448.826,
+      "prompt_per_second": 418.1595589070028,
+      "predicted_n": 244,
+      "predicted_ms": 6624.461,
+      "predicted_per_second": 36.83318537160986,
+      "draft_n": 207,
+      "draft_n_accepted": 175,
+      "wall_s": 9.084,
+      "text_head": " Ensure you use the provided class and method signature.\n### Answer: (use the provided format with backticks)\n\n```python\nfrom typing import List\n\nclass Solution:\n    def minExtraChar(self, s: str, dic",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 2
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2426.319,
+      "prompt_per_second": 422.0384871074249,
+      "predicted_n": 240,
+      "predicted_ms": 7053.238,
+      "predicted_per_second": 34.02692493858849,
+      "draft_n": 219,
+      "draft_n_accepted": 167,
+      "wall_s": 9.49,
+      "text_head": " Ensure the code is syntactically correct and uses the provided class and method signature. Use the provided format with backticks.\n```python\nclass Solution:\n    def longestSemiRepetitiveSubstring(sel",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 3
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2433.757,
+      "prompt_per_second": 420.7486614316877,
+      "predicted_n": 210,
+      "predicted_ms": 6479.951,
+      "predicted_per_second": 32.40765246527327,
+      "draft_n": 204,
+      "draft_n_accepted": 141,
+      "wall_s": 8.924,
+      "text_head": " Do not include any extra text in the answer (such as outside the code block). Use the provided starter code as your template. Ensure the code is correct and passes all tests.</think>```python\nclass S",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 4
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 11416.9,
+      "prompt_per_second": 717.5327803519344,
+      "predicted_n": 256,
+      "predicted_ms": 7725.823,
+      "predicted_per_second": 33.135628398424345,
+      "draft_n": 235,
+      "draft_n_accepted": 176,
+      "wall_s": 19.168,
+      "text_head": " Use the provided starter code and format. Make sure your code passes all tests and is efficient.\n\n### Solution:\n\n```python\nclass Solution:\n    def maximumSumQueries(self, nums1: List[int], nums2: Lis",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 1
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 11488.594,
+      "prompt_per_second": 713.0550526896503,
+      "predicted_n": 256,
+      "predicted_ms": 7147.778,
+      "predicted_per_second": 35.81532610553937,
+      "draft_n": 221,
+      "draft_n_accepted": 181,
+      "wall_s": 18.659,
+      "text_head": " Ensure the code is syntactically correct and uses the provided starter code. Use the code delimiters requested.\n### Answer: (use the provided format with backticks)\n\n```python\nfrom typing import List",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 2
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 11398.339,
+      "prompt_per_second": 718.7012072548465,
+      "predicted_n": 256,
+      "predicted_ms": 7666.245,
+      "predicted_per_second": 33.393140970579466,
+      "draft_n": 237,
+      "draft_n_accepted": 176,
+      "wall_s": 19.088,
+      "text_head": " Use the provided starter code and format. Make sure the code is complete and correct. Focus on the LAST problem only. Do not include any other problems. Provide the final answer as code only, with no",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 3
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 11472.866,
+      "prompt_per_second": 714.0325704144021,
+      "predicted_n": 256,
+      "predicted_ms": 7752.677,
+      "predicted_per_second": 33.02085202311408,
+      "draft_n": 237,
+      "draft_n_accepted": 175,
+      "wall_s": 19.249,
+      "text_head": " Ensure the code is syntactically correct and uses the provided starter code. The solution should handle edge cases and be efficient.\n### Answer: (use the provided format with backticks)\n```python\ncla",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 4
+    }
+  ],
+  "per_length": [
+    {
+      "length": 1024,
+      "reps": 4,
+      "pp_tps_med": 419.45,
+      "pp_tps_min": 411.32,
+      "pp_tps_max": 422.04,
+      "ttft_ms_med": 2441.29,
+      "tg_tps_med": 35.43,
+      "itl_ms_med": 28.269,
+      "accept_pct": 79.0,
+      "wall_s_med": 9.21
+    },
+    {
+      "length": 8192,
+      "reps": 4,
+      "pp_tps_med": 715.78,
+      "pp_tps_min": 713.06,
+      "pp_tps_max": 718.7,
+      "ttft_ms_med": 11444.88,
+      "tg_tps_med": 33.26,
+      "itl_ms_med": 30.063,
+      "accept_pct": 76.1,
+      "wall_s_med": 19.13
+    }
+  ]
+}

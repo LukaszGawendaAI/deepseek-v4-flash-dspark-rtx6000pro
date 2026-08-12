@@ -1,0 +1,167 @@
+{
+  "server": {
+    "base_url": "http://127.0.0.1:8000",
+    "alias": "deepseek-v4-flash",
+    "n_ctx": 262144,
+    "build": "b10290-c8e03ce81"
+  },
+  "settings": {
+    "tag": "q4k_heads4",
+    "lengths": [
+      1024,
+      8192
+    ],
+    "n_predict": 256,
+    "num_prompts": 4,
+    "source": "lcb",
+    "timestamp": "20260807_220811"
+  },
+  "rows": [
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2825.391,
+      "prompt_per_second": 362.42771354478015,
+      "predicted_n": 256,
+      "predicted_ms": 6979.047,
+      "predicted_per_second": 36.681225961080365,
+      "draft_n": 241,
+      "draft_n_accepted": 194,
+      "wall_s": 9.816,
+      "text_head": " Ensure the code is efficient and handles all edge cases. The code must read from stdin and write to stdout.\n```python\nimport sys\n\ndef solve():\n    data = list(map(int, sys.stdin.buffer.read().split()",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 1
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2789.258,
+      "prompt_per_second": 367.12272582887636,
+      "predicted_n": 252,
+      "predicted_ms": 7511.146,
+      "predicted_per_second": 33.550140018580386,
+      "draft_n": 260,
+      "draft_n_accepted": 187,
+      "wall_s": 10.311,
+      "text_head": " Use the provided starter code and format. Make sure your code includes all needed imports and the function signature exactly as shown. The code must be runnable by itself.\n\n### Answer: (use the provi",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 2
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2758.343,
+      "prompt_per_second": 371.2373696817256,
+      "predicted_n": 175,
+      "predicted_ms": 4973.645,
+      "predicted_per_second": 35.18546257322346,
+      "draft_n": 172,
+      "draft_n_accepted": 132,
+      "wall_s": 7.743,
+      "text_head": " Use the provided starter code and enclose your code within delimiters.\n```python\nclass Solution:\n    def longestSemiRepetitiveSubstring(self, s: str) -> int:\n        n = len(s)\n        ans = 0\n      ",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 3
+    },
+    {
+      "prompt_n": 1024,
+      "prompt_ms": 2758.445,
+      "prompt_per_second": 371.2236423057193,
+      "predicted_n": 223,
+      "predicted_ms": 7033.094,
+      "predicted_per_second": 31.707240085231337,
+      "draft_n": 244,
+      "draft_n_accepted": 162,
+      "wall_s": 9.803,
+      "text_head": " Use the provided starter code. Enclose your code with delimiters.</think>```python\nclass Solution:\n    def minimumSum(self, n: int, k: int) -> int:\n        # We need to pick n distinct positive integ",
+      "decode_valid": true,
+      "length": 1024,
+      "rep": 4
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 12830.659,
+      "prompt_per_second": 638.4707130007897,
+      "predicted_n": 256,
+      "predicted_ms": 7155.555,
+      "predicted_per_second": 35.776400293198776,
+      "draft_n": 245,
+      "draft_n_accepted": 192,
+      "wall_s": 20.011,
+      "text_head": " Use the provided starter code and format. Make sure your solution is complete and handles all edge cases.\n\n### Solution:\n```python\nclass Solution:\n    def maximumSumQueries(self, nums1: List[int], nu",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 1
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 12883.324,
+      "prompt_per_second": 635.8607452548737,
+      "predicted_n": 256,
+      "predicted_ms": 7629.403,
+      "predicted_per_second": 33.55439475408495,
+      "draft_n": 262,
+      "draft_n_accepted": 189,
+      "wall_s": 20.536,
+      "text_head": " Use the provided starter code and format. Make sure you include all needed imports.\n\n### Response:\n```python\nfrom typing import List\n\nclass Solution:\n    def minimizeConcatenatedLength(self, words: L",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 2
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 12862.97,
+      "prompt_per_second": 636.8669133178419,
+      "predicted_n": 256,
+      "predicted_ms": 7251.383,
+      "predicted_per_second": 35.30361035956865,
+      "draft_n": 244,
+      "draft_n_accepted": 194,
+      "wall_s": 20.139,
+      "text_head": " Use the provided starter code and format. Make sure imports and typing are included.\n\n### Response:\n```python\nfrom typing import List\n\nclass Solution:\n    def maxNonDecreasingLength(self, nums1: List",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 3
+    },
+    {
+      "prompt_n": 8192,
+      "prompt_ms": 12894.398,
+      "prompt_per_second": 635.3146536969,
+      "predicted_n": 256,
+      "predicted_ms": 7828.899,
+      "predicted_per_second": 32.69936168546816,
+      "draft_n": 272,
+      "draft_n_accepted": 186,
+      "wall_s": 20.747,
+      "text_head": " The code must be enclosed by backticks and start with \"```python\".\n\n### Response:\n```python\nclass Solution:\n    def minimumChanges(self, s: str, k: int) -> int:\n        n = len(s)\n        INF = 10**9",
+      "decode_valid": true,
+      "length": 8192,
+      "rep": 4
+    }
+  ],
+  "per_length": [
+    {
+      "length": 1024,
+      "reps": 4,
+      "pp_tps_med": 369.17,
+      "pp_tps_min": 362.43,
+      "pp_tps_max": 371.24,
+      "ttft_ms_med": 2773.85,
+      "tg_tps_med": 34.37,
+      "itl_ms_med": 29.113,
+      "accept_pct": 73.6,
+      "wall_s_med": 9.81
+    },
+    {
+      "length": 8192,
+      "reps": 4,
+      "pp_tps_med": 636.36,
+      "pp_tps_min": 635.31,
+      "pp_tps_max": 638.47,
+      "ttft_ms_med": 12873.15,
+      "tg_tps_med": 34.43,
+      "itl_ms_med": 29.064,
+      "accept_pct": 74.4,
+      "wall_s_med": 20.34
+    }
+  ]
+}
