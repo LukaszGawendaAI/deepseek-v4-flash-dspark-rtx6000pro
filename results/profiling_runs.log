@@ -1,0 +1,44 @@
+
+######## Test A already complete, starting B/C/D ########
+19:33:09
+
+######## server 1: n19 / drafter RAM / heads 3 / q8 KV / ctx 512K ########
+19:33:09
+  cooldown: 20s  ->  15MiB / 35C
+93809 MiB
+RAM used 77 free 14
+
+######## TEST B: PCIe sample on shipped config (during a live generation) ########
+19:34:10
+SHIPPED CONFIG  samples=45  sm=19.2% (max 26)  mem=11.1%  rxpci=147MB/s (max 233)  txpci=59MB/s  pwr=138W
+
+######## TEST C: acceptance vs context length (1k / 8k / 32k / 128k) ########
+19:35:17
+   131072 tok | prompt 6/6 ... prefill 518.6 t/s | decode 30.3 t/s
+   131072 tok | prefill 518.12 t/s (min 517.7, max 518.57) | TTFT 252975.2 ms | decode 30.38 t/s | accept 73.4%
+
+saved /home/luke/Documents/Code/deepseek-v4-flash-dspark-rtx6000pro/artifacts/ctxaccept/speed_v2/run_20260816_193518.json
+appended 4 rows to /home/luke/Documents/Code/deepseek-v4-flash-dspark-rtx6000pro/benchmark/results_speed_v2.csv
+next: run the other configs, then `uv run benchmark/speed_bench_v2_summary.py`
+
+######## TEST D arm 1: heads 3, 9-turn coding bench ########
+20:16:12
+run                                          model                     decode t/s  speedup  maint t/s m.accept  accept   e2e t/s   tokens  complete
+---------------------------------------------------------------------------------------------------------------------------------------------------
+20260816-185155_deepseek-v4-flash_q4_dspark_cpu_n22 deepseek-v4-flash               28.4        -          -        -     82%      27.2   42,853  yes
+20260816-201613_deepseek-v4-flash_coding_h3  deepseek-v4-flash               32.0        -          -        -     79%      30.8   47,977  yes
+
+######## server 2: same, heads 5 ########
+20:42:12
+  cooldown: 20s  ->  15MiB / 42C
+93831 MiB
+
+######## TEST D arm 2: heads 5, 9-turn coding bench ########
+20:43:14
+---------------------------------------------------------------------------------------------------------------------------------------------------
+20260816-185155_deepseek-v4-flash_q4_dspark_cpu_n22 deepseek-v4-flash               28.4        -          -        -     82%      27.2   42,853  yes
+20260816-201613_deepseek-v4-flash_coding_h3  deepseek-v4-flash               32.0        -          -        -     79%      30.8   47,977  yes
+20260816-204315_deepseek-v4-flash_coding_h5  deepseek-v4-flash               29.7        -          -        -     66%      28.6   39,007  yes
+
+######## ALL DONE (B part2, C, D) ########
+21:06:03

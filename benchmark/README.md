@@ -16,6 +16,8 @@ docker compose -f docker/docker-compose.yaml up -d
 | `dspark_sweep.sh` | synthetic sweep over offload, draft count and KV type. Set `QUANT` and `SHARD` to target a specific model file. | varies |
 | `needle_test.py` | hides one fact in a long document and asks for it back, at several depths. Forces a cold read and runs a short control first. | 25 min at 240K |
 | `lcb_pass1.py` | pass@1 on the extracted LiveCodeBench set, graded with LiveCodeBench's own scorer. **Needs a LiveCodeBench checkout with `datasets 3.6.0`; not vendored.** | 80 min |
+| `correction_runs.sh` | the drafter-placement correction runs, chained on two servers: PCIe/GPU sample, acceptance vs context, and draft tokens 3 vs 5 on the coding workload. Loads from the local-path compose file next door, not this repo's `-hf` one. | 2.5 h |
+| `stream_triad.c` | host memory bandwidth. `gcc -O3 -march=native -fopenmp benchmark/stream_triad.c -o stream`, then `OMP_NUM_THREADS=4 ./stream`. 4.8GB working set, sized to defeat the 64MB L3. | 1 min |
 | `gpu_settle.sh` | sourced by the others. Waits for the previous container's VRAM to be released and the card to cool, so results are not order dependent. | - |
 
 Examples:

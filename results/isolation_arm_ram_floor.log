@@ -1,0 +1,11 @@
+==============================================================
+ARM q4_dspark_cpu_n22  (n_cpu_moe=22 spec=draft-dspark n=2 draft=cpu ctx=262144)
+==============================================================
+  cooldown: 30s  ->  15MiB / 34C
+loading.... ready in 41s
+  VRAM 82597/97887 MiB   RAM used 84 free 7 GiB
+  ABORT q4_dspark_cpu_n22 - only 7GiB RAM free (floor 10GiB).
+  Next step is the OOM killer, not a clean failure. Lower n_cpu_moe or CTX.
+
+done. per-arm memory: /home/luke/Documents/Code/deepseek-v4-flash-dspark-rtx6000pro/benchmark/results_coding_ab_mem.csv
+runs: benchmark/bench_results/  (bench_ngram prints a cross-run table each time)
