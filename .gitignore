@@ -31,3 +31,6 @@ drafts/
 benchmark/bench_results/
 benchmark/results_*.csv
 artifacts/
+
+# session handoff notes, not part of the repo
+HANDOFF.md
