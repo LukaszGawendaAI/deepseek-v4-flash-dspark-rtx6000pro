@@ -23,4 +23,11 @@ __pycache__/
 reddit_draft.md
 reddit_draft*.md
 reddit_correction*.md
+reddit_replies*.md
 drafts/
+
+# harness working output. The curated copies live in results/ instead,
+# so tracking these as well would duplicate every run.
+benchmark/bench_results/
+benchmark/results_*.csv
+artifacts/
