@@ -1,0 +1,1 @@
+SHIPPED CONFIG  samples=45  sm=19.2% (max 26)  mem=11.1%  rxpci=147MB/s (max 233)  txpci=59MB/s  pwr=138W

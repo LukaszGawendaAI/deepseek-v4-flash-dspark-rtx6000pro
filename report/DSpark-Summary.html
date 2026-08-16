@@ -302,15 +302,14 @@
   <p>The model has <strong>40 expert layers</strong>. One flag, <code>--n-cpu-moe</code>, decides how
   many stay in system RAM instead of VRAM. I settled on <strong>19 in RAM</strong> (about 64GB) and
   <strong>21 on the GPU</strong>.</p>
-  <p>Everything in RAM has to be streamed to the GPU for <em>every token</em>. The evidence that this
-  is the whole ballgame: while generating, the <span class="hl">GPU runs at low utilisation</span> —
-  spot checks during decode showed it well under half loaded. The card is largely waiting on memory.
-  This is a plumbing problem, not a compute problem.</p>
-  <p class="note">A rough sense of scale, worked out on paper rather than measured: each token reads
-  around 1.7GB out of system RAM, which at 32 tokens/sec implies something like 50–60 GB/s — the
-  ballpark of dual-channel DDR5. No memory benchmark was run, so treat it as a sanity check. It does
-  match the pattern in everything below: changes that moved fewer bytes won, changes that added
-  compute cost almost nothing.</p>
+  <p>Those RAM-resident layers are computed on the CPU, and the whole machine waits on them. Logged
+  over two runs during decode: the <span class="hl">GPU sits at 19% utilisation</span> (max 26), PCIe
+  carries only 90–147 MB/s, and host memory bandwidth measures <span class="hl">53.4 GB/s</span>.
+  This is a memory bandwidth problem, not a compute one.</p>
+  <p class="note">The arithmetic agrees with the benchmark: each token touches 7 experts of 257 across
+  19 offloaded layers, about 1.7GB read per token, which at ~32 tokens/sec is ~55 GB/s against a
+  measured ceiling of 53.4. Note the experts are <em>not</em> shipped over PCIe — they are computed
+  where they live, which is why the bus stays idle.</p>
 </section>
 
 <section class="step">
@@ -361,12 +360,26 @@
     </div>
   </div>
 
-  <p><strong>The drafter is worth it — and it runs fastest when you push it off the GPU.</strong>
-  That sounds backwards until you count reads. The main model's RAM-resident layers are read for
-  <em>every token</em>. The drafter's experts are read for <em>2 guessed tokens per step</em>.
-  Moving 10GB of rarely-read data out buys back 3 layers of constantly-read data.</p>
-  <p class="note">Unsloth's own documentation warns DSpark "can end up slower than no speculative
-  decoding" when most of the model is offloaded to CPU. On this machine it won by 15–17%.</p>
+  <p><strong>The drafter is worth it, and it belongs in RAM — but not because RAM suits it.</strong>
+  A fourth run, holding the layer count fixed at 18 and moving only the drafter, separates the two
+  effects that the three bars above confound:</p>
+  <div class="tw">
+    <table>
+      <tbody>
+        <tr><td>drafter VRAM &rarr; RAM (18 layers both)</td><td class="n">29.86 &rarr; 28.35</td><td class="n">−5.1%</td></tr>
+        <tr><td>3 more expert layers (drafter in RAM)</td><td class="n">28.35 &rarr; 31.16</td><td class="n">+9.9%</td></tr>
+        <tr class="pick"><td>net</td><td class="n">29.86 &rarr; 31.16</td><td class="n">+4.4%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>So moving the drafter to RAM <em>costs</em> about 5%. It wins only because the 10.15GB it
+  vacates buys three target expert layers worth roughly twice that. The main model's offloaded
+  layers are read for <span class="hl">every token</span>; the drafter's experts for the 3 guesses
+  per step. The rule is that expert layers are worth more per gigabyte than the drafter is.</p>
+  <p class="note">Unsloth's documentation warns DSpark "can end up slower than no speculative
+  decoding" when most of the model is offloaded to CPU. On this machine it won by 15–17%. The
+  earlier version of this page said the drafter was simply faster in RAM; a reader challenged it,
+  and the isolation run above showed that was wrong.</p>
 </section>
 
 <section class="step">

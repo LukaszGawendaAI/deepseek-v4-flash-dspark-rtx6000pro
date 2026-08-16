@@ -68,6 +68,24 @@ CONFIGS=(
   # --- Phase 3: can the drafter live in RAM instead? VRAM freed by -cmoed is
   # handed back to expert layers so total VRAM stays ~92GB and arms compare.
   "q4_dspark_cpu|19|draft-dspark|2|cpu|"
+
+  # --- The isolation arm. q4_dspark_gpu and q4_dspark_cpu differ in TWO ways at
+  # once: where the drafter lives AND how many target expert layers are on the
+  # GPU (22 vs 19). So "RAM beats VRAM" and "3 more layers beat the drafter"
+  # are not separable from those two runs alone.
+  #
+  # This holds n_cpu_moe at 22, matching q4_dspark_gpu, so placement is the only
+  # variable left:
+  #   ~= 29.86  -> placement is neutral, the whole gain was the 3 layers
+  #    < 29.86  -> RAM placement genuinely costs, layers are worth even more
+  #
+  # The other row of the 2x2 cannot be run: drafter in VRAM at n19 needs
+  # ~100.4GB and does not fit in 96GB.
+  #
+  # NOTE the draft count is 2, not the current default of 3: the two arms this
+  # is being compared against were measured before the heads sweep, at 2. Using
+  # 3 here would add a second variable and void the comparison.
+  "q4_dspark_cpu_n22|22|draft-dspark|2|cpu|"
 )
 
 cleanup() { docker rm -f "$CONTAINER" >/dev/null 2>&1 || true; }

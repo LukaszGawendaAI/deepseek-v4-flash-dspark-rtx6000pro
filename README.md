@@ -7,8 +7,9 @@ DSpark still pay off when half the model lives in system RAM, and how much
 context can you get without losing decode speed?*
 
 Short answers: DSpark is worth **15 to 17%** even under heavy CPU offload, the
-drafter belongs in **system RAM rather than VRAM**, and an 8 bit KV cache buys
-**3x the context for free**. Two of those three contradict the guidance.
+drafter belongs in **system RAM** (not because RAM is faster for it, but because
+vacating that VRAM buys three target expert layers that are worth more), and an
+8 bit KV cache buys **3x the context for free**.
 
 The full write up, with the mechanism behind each result and everything the
 tests do not prove, lives in [`FINDINGS.md`](FINDINGS.md).
@@ -73,27 +74,42 @@ DSpark ships as a separate 10.15 GB file, and 10.15 GB of VRAM is worth about
 it is "what is the best use of a fixed 90 GB". All three arms below are pinned
 to roughly the same VRAM, on the 9 turn coding workload:
 
-| arm | `--n-cpu-moe` | drafter | decode | e2e | accepted | vs base |
-|---|---|---|---|---|---|---|
-| no drafter | 19 | - | 26.52 tok/s | 25.76 | - | - |
-| drafter in VRAM | 22 | `-ngld 99` | 29.86 tok/s | 28.79 | 78.6% | +12.6% |
-| **drafter experts in RAM** | 19 | `-ncmoed 99` | **31.16 tok/s** | 30.12 | 82.4% | **+17.5%** |
+| arm | `--n-cpu-moe` | layers on GPU | drafter | decode | accepted |
+|---|---|---|---|---|---|
+| no drafter | 19 | 21 | - | 26.52 tok/s | - |
+| drafter in VRAM | 22 | 18 | `-ngld 99` | 29.86 tok/s | 78.6% |
+| drafter in RAM, same layers | 22 | 18 | `-ncmoed 99` | 28.35 tok/s | 81.5% |
+| **drafter in RAM** (shipped) | 19 | 21 | `-ncmoed 99` | **31.16 tok/s** | 82.4% |
 
 Unsloth's own drafter README warns that DSpark "pays off when the target model
 is resident on GPU" and can end up slower than no speculative decoding when most
 of the target is offloaded. This box offloads 19 of 40 expert layers and it
-still wins clearly.
+still wins clearly, by 15 to 17%.
 
-Pushing the drafter into system RAM makes it *faster*, which sounds backwards
-until you count reads. The drafter's experts are read for 3 guessed tokens per
-step; the main model's offloaded layers are read for **every** token. Trading
-10.15 GB of rarely read weights for 3 layers of constantly read weights is a
-good trade.
+**Where the win actually comes from.** The third row above exists because the
+first published version of this comparison changed two things at once: where the
+drafter lives *and* how many target expert layers fit on the GPU. Holding the
+layer count at 18 and moving only the drafter separates them:
 
-Matching the VRAM is what makes this honest. An earlier version of this test
-compared DSpark at 90.7 GB against a baseline at 76.6 GB and produced a bigger
-number, but most of that was just 14 GB more memory. Because layers only move in
-whole units, the matched figure is **15 to 17%**, not a precise 17.5%.
+    drafter VRAM -> RAM   (18 layers both)   29.86 -> 28.35   -5.1%
+    3 more expert layers  (drafter in RAM)   28.35 -> 31.16   +9.9%
+                                             ---------------------
+    net                                      29.86 -> 31.16   +4.4%
+
+So the drafter is about **5% slower** in system RAM, not faster. It wins only
+because the 10.15 GB it vacates buys three target expert layers, and those are
+worth roughly twice the penalty. The advice is unchanged - put the drafter in
+RAM - but the reason is that expert layers are more valuable per gigabyte than
+the drafter is, not that RAM is a better home for it.
+
+Both off-diagonal configurations are close to infeasible on 96 GB, which is
+worth knowing before trying to replicate: drafter-in-VRAM at `n19` needs about
+100 GB of VRAM, and drafter-in-RAM at `n22` needs 86 GB of the 91 GB of usable
+system RAM.
+
+An earlier version of this test also compared DSpark at 90.7 GB against a
+baseline at 76.6 GB, which flattered it further. Matched, the figure is **15 to
+17%**, not a precise 17.5%.
 
 ### Draft tokens per step
 
@@ -115,6 +131,17 @@ which is likely the hard ceiling, and five is where it performs worst.
 
 An earlier pass at 4 samples per point called this "no measurable difference".
 It was simply too noisy to see a 2% effect.
+
+**Confirmed on the real coding workload**, after a suggestion that 5 might win
+for code generation. It does not:
+
+| guesses ahead | decode (9 turn coding) | accepted |
+|---|---|---|
+| **3** | **32.01 tok/s** | 78.8% |
+| 5 | 29.72 tok/s | 66.3% |
+
+Five is 7.2% slower with acceptance 12 points lower, so the synthetic result
+transfers. Higher acceptance on real coding does *not* push the optimum up.
 
 ### Context - 3x more, at no cost to decode
 

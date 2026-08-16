@@ -22,4 +22,5 @@ __pycache__/
 # post drafts - kept next to the work, never committed
 reddit_draft.md
 reddit_draft*.md
+reddit_correction*.md
 drafts/

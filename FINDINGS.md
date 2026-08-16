@@ -10,8 +10,10 @@ documentation or intuition suggested.
 1. DeepSeek's new DSpark speculative decoder made this model roughly
    **15-17% faster** - even though its own documentation warns it should lose
    on a machine like this one.
-2. The right place for that decoder is **system RAM, not GPU memory**. Moving
-   it off the fast memory made it faster.
+2. The right place for that decoder is **system RAM, not GPU memory** - though
+   not for the reason first published. The drafter is about 5% *slower* there;
+   it wins because vacating 10.15 GB buys three target expert layers worth
+   roughly twice that. See the decomposition below.
 3. Storing the context cache at 8-bit instead of 16-bit took the usable context
    from 256K to **768K with no measurable loss of speed**, and it still finds a
    fact hidden anywhere in a 240,000-token document.
@@ -70,21 +72,36 @@ CTX=1048576 N_CPU_MOE=20 docker compose -f docker/docker-compose.yaml up -d   # 
 | threads given to llama.cpp | 10 of 32 |
 | Software | llama.cpp build b10290, in Docker |
 
-The CPU matters less than it looks. Decode never becomes compute-bound here -
-the GPU runs at **low utilisation** while generating (spot-checked well under
-half, not logged over a full run), and the processor's job is mostly to stream
-expert weights out of RAM. llama.cpp is given 10 of the 32 threads; that value
-was inherited from the existing config and **was never swept**, so it is not a
-tuned number and may not be optimal.
+The CPU matters more than it looks, and the GPU less. Measured during decode
+across two logged runs:
 
-A back-of-envelope figure for the scale, **derived rather than measured**: of
-the 19 expert layers living in RAM, each token touches only 7 experts of 257
-per layer, which works out to roughly 1.7GB read per token. At 32 tokens/sec
-that implies on the order of **50-60 GB/s of reads from system memory**, in the
-region of what dual-channel DDR5 delivers. Treat that as an order-of-magnitude
-sanity check, not a benchmark - no memory bandwidth test was run. What it does
-support is the pattern visible throughout this document: changes that reduce
-bytes-read-per-token won, and changes that added compute cost little.
+| | measured |
+|---|---|
+| GPU utilisation | **19.2% / 19.7% mean**, max 26% (45 and 60 samples) |
+| PCIe rx | **90-147 MB/s**, peak 233 |
+| PCIe tx | 50-59 MB/s |
+| host memory bandwidth | **53.4 GB/s** (STREAM triad, saturates at 4 threads) |
+| GPU power | ~139 W of 600 W |
+
+Three things follow, and the first corrects an earlier version of this document.
+
+**The PCIe bus is nearly idle.** At 90-147 MB/s and roughly 30 tokens/sec that
+is about 3-5 MB per token. The offloaded experts are therefore **not** streamed
+across to the GPU, which is what this write up previously claimed.
+`--n-cpu-moe` keeps those experts in RAM and computes them **on the CPU**; only
+small activation tensors cross the bus. The conclusion is unchanged - this
+machine is memory bound, not compute bound - but the bottleneck is CPU-side
+memory bandwidth rather than PCIe traffic.
+
+**53.4 GB/s is the real ceiling**, and it agrees with the architecture. Each
+token touches 7 experts of 257 per layer across 19 RAM-resident layers, roughly
+1.7 GB read per token, which at ~32 tokens/sec implies ~55 GB/s. Derivation and
+benchmark now match. Anyone on slower memory should expect proportionally
+different results: DDR4-2666 is roughly half this.
+
+**10 of 32 threads is enough.** Bandwidth saturates at 4 threads and drifts down
+slightly by 16, so extra cores cannot help against a 53 GB/s wall. That value
+was inherited rather than tuned, but the measurement now justifies it.
 
 ### The model
 
@@ -302,40 +319,49 @@ flatter any speculation method and misrepresent normal work.
 
 ### The main result: is the drafter worth it, and where should it go?
 
-Three configurations, all at ~90GB VRAM, same 9 coding turns:
+Four configurations on the same 9 coding turns. The fourth was added after a
+reader pointed out that the original three could not distinguish two effects:
 
-| configuration | layers in RAM | speed | vs no drafter |
+| configuration | layers in RAM | layers on GPU | speed |
 |---|---|---|---|
-| No drafter | 19 | 26.52 tokens/sec | baseline |
-| Drafter in VRAM | 22 | 29.86 tokens/sec | **+12.6%** |
-| **Drafter's experts in RAM** | 19 | **31.16 tokens/sec** | **+17.5%** |
+| No drafter | 19 | 21 | 26.52 tokens/sec |
+| Drafter in VRAM | 22 | 18 | 29.86 tokens/sec |
+| Drafter's experts in RAM, **same layers** | 22 | 18 | **28.35 tokens/sec** |
+| **Drafter's experts in RAM** (shipped) | 19 | 21 | **31.16 tokens/sec** |
 
-**Both answers are surprising.**
+**DSpark wins clearly** despite the official warning that it would struggle
+under heavy CPU offload: 26.52 to 31.16, or 15 to 17% once you account for
+layers only moving in whole units.
 
-First, DSpark wins clearly despite the official warning that it would
-struggle under heavy CPU offload. Even after surrendering GPU space, the guesses
-save more work than the offloading costs.
+### Where the win comes from, and a correction
 
-Second, and stranger: the drafter runs *better* when its bulkiest parts are
-pushed out of the GPU and into slow system RAM.
+The first published version of this said the drafter "runs better in slow system
+RAM than in VRAM". That was wrong, and a reader was right to challenge it.
 
-### Why the second result is not a paradox
+Rows two and three differ only in where the drafter lives. Rows three and four
+differ only in how many target expert layers sit on the GPU. That separates the
+two effects:
 
-The drafter is also a Mixture of Experts model, so it has the same
-expert/non-expert structure. The setting `--n-cpu-moe-draft` moves only the
-drafter's **experts** into RAM, leaving its core on the GPU.
+    drafter VRAM -> RAM   (18 layers both)   29.86 -> 28.35   -5.1%
+    3 more expert layers  (drafter in RAM)   28.35 -> 31.16   +9.9%
+                                             ---------------------
+    net                                      29.86 -> 31.16   +4.4%
 
-Now count how often each thing gets read:
+**Moving the drafter into RAM costs about 5%.** It wins only because the
+10.15GB it vacates buys three target expert layers, and those are worth roughly
+twice the penalty.
 
-- The main model's 21 RAM-resident layers are read for **every single token**.
-- The drafter's experts are read for **2 guessed tokens per step**.
+Why the layers dominate: the main model's RAM-resident layers are read for
+**every single token**, while the drafter's experts are read for the 3 guessed
+tokens per step. So the rule is not "RAM is a fine home for a drafter", it is
+**expert layers are worth more per gigabyte than the drafter is**. If you had
+spare VRAM, the drafter would be better off in it.
 
-Moving the drafter's experts to RAM adds a tiny amount of slow traffic. But it
-frees 10.15GB of VRAM, which brings 3 layers of the main model back onto the
-GPU, removing a large amount of slow traffic. The trade is heavily favourable.
-
-The general lesson: it is not about how many gigabytes you move, it is about
-**how often those gigabytes get read**.
+Both off-diagonal configurations are close to infeasible on 96GB, which matters
+if you are trying to reproduce this: drafter-in-VRAM at 19 RAM layers needs
+about 100GB of VRAM, and drafter-in-RAM at 22 needs 86GB of the 91GB of usable
+system RAM. The two originally published configurations are nearly the only two
+that fit.
 
 ### Quality: is a compressed model still any good?
 
@@ -529,8 +555,12 @@ read*, or from trusting a small test to predict a large one.
    cancelled. Treat that mechanism as a plausible reading rather than a proven
    one; what is certain is the tie.
 
-2. **"Putting the drafter in slow RAM will make it lose."** Predicted twice.
-   It won, by 4.4% over keeping it in fast VRAM.
+2. **"Putting the drafter in slow RAM will make it lose."** Predicted twice, and
+   the config did win by 4.4% - but for the wrong reason. Isolating the
+   variables later showed RAM placement itself *does* lose, by about 5%. The
+   prediction was right about the mechanism and wrong about the net result,
+   which is a good reminder that a config winning does not mean the explanation
+   attached to it is correct.
 
 3. **"The bigger file will be much slower at long documents."** True at 8,000
    tokens, essentially false at 240,000.
@@ -576,10 +606,16 @@ Stating these plainly, because a benchmark without limits listed is marketing.
   f16 exactly at every depth tested. A validation run at 512K was started and
   abandoned for time, so there is a real gap between what ships and what is
   proven. 768K is verified only to load and run at full speed.
-- **The guesses-ahead result is from synthetic prompts.** On the real 9-turn
-  coding workload the drafter is right far more often (84-90% versus 74-83%),
-  which should push the optimum *higher*, not lower - so 3 may be conservative
-  there. That confirmation was not run.
+- ~~**The guesses-ahead result is from synthetic prompts.**~~ **Now confirmed on
+  the real workload**: 3 guesses gives 32.01 tok/s at 78.8% acceptance, 5 gives
+  29.72 at 66.3%. Five is 7.2% slower, so the synthetic result transfers and the
+  expectation that higher real-workload acceptance would push the optimum up was
+  wrong.
+- **Acceptance does not collapse at long context**, which was the leading theory
+  for why two readers could not reproduce these numbers. Measured 78.7% at 1K,
+  76.1% at 8K, 72.9% at 32K and 73.4% at 128K. Something else explains their
+  results; both ran a different quant (UD-Q8_K_XL), which has not been tested
+  here.
 
 ---
 

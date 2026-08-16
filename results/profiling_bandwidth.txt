@@ -1,0 +1,17 @@
+STREAM triad, AMD Ryzen 9 9950X + 96GB DDR5 dual channel
+(2 reads + 1 write over 3 x 200M doubles = 4.8GB working set, best of 5)
+
+  threads=1    50.1 GB/s
+  threads=4    53.4 GB/s   <- saturates here
+  threads=10   52.4 GB/s
+  threads=16   51.6 GB/s
+
+Bandwidth saturates at 4 threads, so --threads 10 is not leaving anything on
+the table; more cores cannot help against this ceiling.
+
+nvidia-smi dmon during decode, two runs:
+  drafter in RAM (n22): sm 19.7% mean (max 26), rxpci 90 MB/s, txpci 50 MB/s, 139W
+  shipped config (n19): sm 19.2% mean (max 26), rxpci 147 MB/s, txpci 59 MB/s, 138W
+
+~3-5 MB per token over PCIe. The offloaded experts are computed on the CPU, not
+streamed to the GPU.
