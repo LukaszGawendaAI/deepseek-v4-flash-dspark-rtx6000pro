@@ -348,4 +348,4 @@ list is in [`FINDINGS.md`](FINDINGS.md); the ones that matter most:
 - Unsloth GGUFs and the DSpark drafter: https://huggingface.co/unsloth/DeepSeek-V4-Flash-0731-GGUF
 - llama.cpp PR #25784 (DSpark / MTP), merged 2026-08-02
 - llama.cpp PR #24231 (fused DSA lightning indexer), merged 2026-07-11
-- Qwen 27B speculative decoding benchmarks: https://github.com/lukaLLM/DFlash_Qwen3.6_27B_LlamaCPP
+- Qwen 27B speculative decoding benchmarks: https://github.com/LukaszGawendaAI/DFlash2_Qwen3.8_3.6_27B_LlamaCPP
